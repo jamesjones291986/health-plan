@@ -25,6 +25,8 @@ list or to check the pantry.
 - [ ] Broccoli
 - [ ] Spinach
 - [ ] Lemons
+- [ ] Lettuce
+- [ ] Celery
 - [ ] Shredded cabbage / slaw mix
 
 ## Frozen
@@ -44,6 +46,8 @@ list or to check the pantry.
 - [ ] Black beans
 - [ ] Rotel
 - [ ] Salsa
+- [ ] Light mayo
+- [ ] Dill relish or pickles
 - [ ] Hummus
 
 ## Baking / spices / oils

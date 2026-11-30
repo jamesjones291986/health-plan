@@ -52,7 +52,7 @@ If Meal 1 and the snack are from the lists, protein and fiber are mostly covered
 
 ## How a week runs (Wednesday to Tuesday)
 Groceries come Wednesday morning, so each week runs Wed -> Tue. Lunches come in **two
-batches**: make once, eat three days. One-off meals (tuna bowl, yogurt bowl) fill gaps.
+batches**: make once, eat three days. One-off meals (tuna salad wraps, yogurt bowl) fill gaps.
 
 | Days | Lunch batch | Prep |
 |---|---|---|
@@ -64,6 +64,7 @@ Batch B rotates week to week so it doesn't get old:
 - **Overnight oats** - 3 jars Friday night (no cooking).
 - **Turkey taco meat** - cook 1.5 lb Saturday; 3 lunches as wraps or bowls.
 - **Air fryer chicken + rice** - cook 1.5 lb tenderloins Saturday; 3 lunch containers.
+- **Tuna salad** - mix a 6-can batch Saturday; wrap it fresh each day.
 
 Snacks are one-offs from things that keep: protein shake (frozen berries), yogurt bowl
 (one tub lasts the week), apple + almond butter.
@@ -74,7 +75,7 @@ Numbers are estimates from typical values; a checked label wins.
 
 | Meal 1 | Cal | Protein | Fiber | Sat fat |
 |---|--:|--:|--:|--:|
-| Tuna + black bean bowl | ~600 | 75g | 18-20g | 1g |
+| Tuna salad wraps (2) | ~550 | 65g | 15g | 1.5g |
 | Chicken + black bean wrap | ~500 | 48g | 14g | 2.5g |
 | Chicken + black bean bowl | ~480 | 45g | 11g | 2g |
 | Overnight oats | ~450 | 42g | 11g | 1g |
