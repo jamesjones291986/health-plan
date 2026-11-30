@@ -9,101 +9,245 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Health Plan</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mute:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--ink:#e2e8f0;--mute:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;
-     padding:0 0 calc(70px + env(safe-area-inset-bottom))}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#020617;border-top:1px solid #334155;
-    padding-bottom:env(safe-area-inset-bottom);z-index:9}
-nav button{flex:1;background:none;border:0;color:var(--mute);font-size:12px;padding:12px 2px}
-nav button.on{color:var(--acc);font-weight:600}
-.pane{display:none;padding:14px 14px 20px;max-width:720px;margin:0 auto}
-.pane.on{display:block}
-h1{font-size:22px;margin:6px 0 2px} h2{font-size:18px;margin:22px 0 8px;color:var(--acc)} h3{font-size:16px;margin:14px 0 6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#020617;
+    border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 10px 10px}
+nav a{text-align:center;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;
+      padding:9px 4px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+nav a.on{background:var(--acc);border-color:var(--acc);color:#00111c}
+@media (min-width:640px){nav{grid-template-columns:repeat(6,1fr)}}
+.page{display:none;padding:12px 14px 40px;max-width:720px;margin:0 auto}
+.page.on{display:block}
+h1{font-size:22px;margin:8px 0 10px} h2{font-size:18px;margin:22px 0 8px;color:var(--acc)} h3{font-size:16px;margin:12px 0 6px}
 a{color:var(--acc)}
+.mute{color:var(--mute);font-size:13px}
+.macros{color:var(--ok);font-size:13px;font-weight:500}
+.card{background:var(--card);border-radius:12px;padding:4px 14px 10px;margin:10px 0}
+.card h2{font-size:16px;color:var(--ink);margin:14px 0 4px}
+.back{display:inline-block;margin:2px 0 4px;text-decoration:none;font-size:15px}
+.big{display:flex;flex-direction:column;gap:3px;background:var(--card);border-radius:14px;padding:16px;
+     margin:10px 0;text-decoration:none;color:var(--ink)}
+.big span{font-size:18px;font-weight:600}
+.big span::after{content:" \203A";color:var(--mute)}
+.big small{color:var(--mute);font-size:13px} .big small.macros{color:var(--ok)}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
 table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border-bottom:1px solid #334155;padding:6px 8px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{color:var(--mute);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.tag{background:#334155;border-radius:999px;padding:3px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tag{background:var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .tag.fast{background:var(--warn);color:#000}.tag.weigh{background:var(--acc);color:#000}
 .items{list-style:none;padding:0;margin:0}
 .items li{background:var(--card);border-radius:12px;margin:8px 0;padding:12px}
 .items label{display:flex;gap:12px;align-items:flex-start}
-.items .t{color:var(--mute);font-size:13px;min-width:62px}
+.items .t{color:var(--mute);font-size:13px;min-width:62px;padding-top:2px}
 .items .w{flex:1}
+.items .go{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;text-decoration:none;
+           background:var(--line);border-radius:999px;padding:3px 11px;margin-right:6px}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ok);margin:1px 0 0}
-li.done .w{opacity:.5;text-decoration:line-through}
+li.done .w{opacity:.5} li.done .w .go{opacity:1}
 li.task{list-style:none;margin-left:-22px;padding:4px 0} li.task label{display:flex;gap:10px}
-details{background:var(--card);border-radius:12px;margin:8px 0;padding:10px 12px}
-summary{font-weight:600;cursor:pointer}
-.day{background:var(--card);border-radius:12px;padding:4px 12px 8px;margin:10px 0}
+details.card summary{font-weight:600;cursor:pointer;padding:8px 0}
+.day{display:block;background:var(--card);border-radius:12px;padding:4px 12px 8px;margin:10px 0;color:var(--ink);text-decoration:none}
 .day.today{outline:2px solid var(--acc)}
 .day p{margin:6px 0}
-.mute{color:var(--mute);font-size:13px}
 .daynav{display:flex;justify-content:space-between;align-items:center}
-.daynav button,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px}
-.progress{height:6px;background:#334155;border-radius:3px;overflow:hidden;margin:4px 0 6px}
+.daynav > a,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 6px}
 .progress div{height:100%;background:var(--ok);width:0}
-.jumps{display:grid;gap:10px;margin:10px 0 4px}
-.jump{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.jump b{width:100%;font-size:14px;color:var(--mute)}
-.jump a{background:#334155;color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 11px;font-size:14px}
-details.recipe summary{display:flex;flex-direction:column;gap:2px;list-style:none}
-details.recipe summary::-webkit-details-marker{display:none}
-details.recipe h2{font-size:15px;color:var(--ink);margin:14px 0 4px}
-details.recipe[open]{outline:2px solid var(--acc)}
-.macros{display:block;color:var(--ok);font-size:13px;font-weight:500}
-.rlist{list-style:none;padding:0;margin:0}
-.rlist li{background:var(--card);border-radius:12px;margin:8px 0;padding:10px 12px;display:flex;gap:12px}
-.rlist .t{color:var(--mute);font-size:13px;min-width:62px;padding-top:2px}
-.rlist .w{flex:1} .rlist .w > a:not(.other){font-weight:600;text-decoration:none}
-.rlist .other{display:block;font-size:13px;margin-top:4px}
 </style></head>
 <body>
-<main id="tab-today" class="pane"><div id="today"></div></main><main id="tab-week" class="pane"><section><h2>Week of 2026-11-30 (Mon) -&gt; 12-06 (Sun) - restart</h2><div class="day" data-date="2026-11-30"><h3>Mon 11/30</h3><p><b>Meal 1:</b> Tuna + white (cannellini) bean bowl</p><p><b>Dinner:</b> Wife: breakfast burrito (1)</p><p><b>Snack:</b> Yogurt protein bowl</p><p><b>Move:</b> <strong>Walk 20-30 min</strong> (first in 5 weeks)</p></div><div class="day" data-date="2026-12-01"><h3>Tue 12/1</h3><p><b>Meal 1:</b> <strong>FAST</strong> - water + black coffee</p><p><b>Dinner:</b> Wife: breakfast burrito (1) - breaks the fast</p><p><b>Snack:</b> Protein shake if hungry</p><p><b>Move:</b> Walk 20-30 min, easy</p></div><div class="day" data-date="2026-12-02"><h3>Wed 12/2</h3><p><b>Meal 1:</b> Overnight oats (make Tue night)</p><p><b>Dinner:</b> Wife: fish tacos (likely) or chili</p><p><b>Snack:</b> Yogurt + berries</p><p><b>Move:</b> Groceries AM. Walk + <strong>light strength</strong> (warm-up + 1 round)</p></div><div class="day" data-date="2026-12-03"><h3>Thu 12/3</h3><p><b>Meal 1:</b> Rotisserie chicken + black bean wrap</p><p><b>Dinner:</b> <strong>Eating out</strong></p><p><b>Snack:</b> Skip</p><p><b>Move:</b> <strong>Weigh-in.</strong> Walk + mobility</p></div><div class="day" data-date="2026-12-04"><h3>Fri 12/4</h3><p><b>Meal 1:</b> Chicken + black bean bowl</p><p><b>Dinner:</b> <strong>Date night</strong> (usual)</p><p><b>Snack:</b> Skip</p><p><b>Move:</b> Walk + <strong>light strength</strong> (1 round)</p></div><div class="day" data-date="2026-12-05"><h3>Sat 12/5</h3><p><b>Meal 1:</b> Chicken + black bean wrap</p><p><b>Dinner:</b> Chili? / date night if moved</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Walk</p></div><div class="day" data-date="2026-12-06"><h3>Sun 12/6</h3><p><b>Meal 1:</b> Overnight oats</p><p><b>Dinner:</b> TBD</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Rest or easy walk</p></div><p>Rules and targets: <code>plan.md</code>. Eating window <strong>12:00-7:00 PM</strong>.
-Groceries <strong>Wednesday morning</strong> (list: <code>groceries/2026-12-02.md</code>).</p>
-<h2>Recipes</h2>
-<p>Every lunch, snack, and dinner recipe is in the Recipes tab (<code>recipes/</code>). Swap any
-Meal 1 or snack for another one from the same list.</p>
-<h2>Breakfast burritos (wife's)</h2>
-<p>Eggs + potatoes + cheese in a flour tortilla is roughly <strong>550-650 cal, ~25g protein,
-~10-12g sat fat</strong> each. Most of the sat fat is the cheese and yolks.
-- <strong>Have one</strong>, not two. One fits the 13g sat fat limit because Meal 1 and the snack are clean.
-- Add salsa or hot sauce. Ask for light cheese on yours if she's open to it.
-- Still hungry: Greek yogurt + berries, not a second burrito.</p>
-<h2>Thursday eating out</h2>
+<nav><a href="#today" data-nav="today">Today</a><a href="#recipes" data-nav="recipes">Recipes</a><a href="#workout" data-nav="workout">Workout</a><a href="#week" data-nav="week">Week</a><a href="#groceries" data-nav="groceries">Groceries</a><a href="#plan" data-nav="plan">Plan</a></nav>
+<section class="page" id="p-today"><div id="today"></div></section><section class="page" id="p-recipes"><h1>Recipes</h1><a class="big" href="#recipes/lunch"><span>Breakfast / Lunch</span><small>6 recipes · Meal 1 at noon</small></a><a class="big" href="#recipes/snack"><span>Snacks</span><small>3 recipes · By 7 PM</small></a><a class="big" href="#recipes/dinner"><span>Dinners</span><small>4 recipes · When you cook</small></a></section><section class="page" id="p-recipes/lunch"><a class="back" href="#recipes">&lsaquo; Recipes</a><h1>Breakfast / Lunch</h1><a class="big" href="#recipes/lunch/chicken-bean-bowl"><span>Chicken + Black Bean Bowl</span><small class="macros">~480 cal · 45g protein · 11g fiber · 2g sat fat</small></a><a class="big" href="#recipes/lunch/chicken-bean-wrap"><span>Chicken + Black Bean Wrap</span><small class="macros">~500 cal · 48g protein · 14g fiber · 2.5g sat fat</small></a><a class="big" href="#recipes/lunch/chicken-hummus-plate"><span>Chicken + Hummus Plate</span><small class="macros">~450 cal · 42g protein · 15g fiber · 2g sat fat</small></a><a class="big" href="#recipes/lunch/overnight-oats"><span>Overnight Oats</span><small class="macros">~450 cal · 42g protein · 11g fiber · 1g sat fat</small></a><a class="big" href="#recipes/lunch/tuna-bean-bowl"><span>Tuna + Bean Bowl</span><small class="macros">~600 cal · 75g protein · 18-20g fiber · 1g sat fat</small></a><a class="big" href="#recipes/lunch/yogurt-protein-bowl"><span>Yogurt Protein Bowl</span><small class="macros">Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein</small></a></section><section class="page" id="p-recipes/snack"><a class="back" href="#recipes">&lsaquo; Recipes</a><h1>Snacks</h1><a class="big" href="#recipes/lunch/yogurt-protein-bowl"><span>Yogurt Protein Bowl</span><small class="macros">Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein</small></a><a class="big" href="#recipes/snack/apple-almond-butter"><span>Apple + Almond Butter</span><small class="macros">~200 cal · 4g protein · 6g fiber · 1g sat fat</small></a><a class="big" href="#recipes/snack/protein-shake"><span>Protein Shake</span><small class="macros">~280 cal · 27g protein · 9g fiber · 0.5g sat fat</small></a></section><section class="page" id="p-recipes/dinner"><a class="back" href="#recipes">&lsaquo; Recipes</a><h1>Dinners</h1><a class="big" href="#recipes/dinner/air-fryer-chicken"><span>Air Fryer Chicken, Rice + Broccoli</span><small class="macros">~560 cal · 58g protein · 9g fiber · 1.5g sat fat</small></a><a class="big" href="#recipes/dinner/chicken-burrito-bowl"><span>Chicken Burrito Bowl</span><small class="macros">~550 cal · 50g protein · 12g fiber · 2g sat fat</small></a><a class="big" href="#recipes/dinner/egg-white-scramble"><span>Egg White Scramble</span><small class="macros">~350 cal · 38g protein · 15g fiber · 2g sat fat</small></a><a class="big" href="#recipes/dinner/turkey-taco-wraps"><span>Turkey Taco Wraps</span><small class="macros">~450 cal · 58g protein · 14g fiber · 2.5g sat fat</small></a></section><section class="page" id="p-recipes/lunch/chicken-bean-bowl"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Chicken + Black Bean Bowl</h1><p class="macros">~480 cal · 45g protein · 11g fiber · 2g sat fat</p><p class="mute">1 serving · 3 min · microwave</p><div class="card"><h2>Ingredients</h2>
 <ul>
-<li>Meal 1 stays clean (chicken wrap), so dinner has room: ~800-1,000 cal and ~8-10g sat fat.</li>
-<li>Order: grilled chicken or fish, a bowl or sandwich, beans/rice/vegetables on the side.</li>
-<li>Avoid: fried items, burgers with cheese, creamy sauces, loaded fries.</li>
-<li>Drinks: light beer or a spirit with a zero-cal mixer, 2 max.</li>
+<li>4 oz rotisserie chicken breast, skin off</li>
+<li>1/2 cup black beans, rinsed</li>
+<li>1/2 cup microwave brown rice or quinoa</li>
+<li>Salsa, hot sauce</li>
+<li>Optional: bell pepper, cut up</li>
 </ul>
-<h2>Planned totals</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Day</th>
-<th style="text-align: right;">Calories</th>
-<th style="text-align: right;">Protein</th>
-<th style="text-align: right;">Fiber</th>
-<th style="text-align: right;">Sat fat</th>
-<th>Meals</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mon 11/30</td>
-<td style="text-align: right;">~1,600</td>
-<td style="text-align: right;">~145g</td>
-<td style="text-align: right;">~31g (+6 Metamucil)</td>
-<td style="text-align: right;">~12g</td>
-<td>Tuna bowl (600, label) + 1 burrito + yogurt bowl</td>
-</tr>
-</tbody>
-</table></div>
-<p>Actual totals and the Thursday weigh-in go in <code>Health Tracker.xlsx</code> on OneDrive.</p></section></main><main id="tab-workout" class="pane"><h1>Workout Plan - Off-Season Restart (from 2026-11-30)</h1>
+<h2>Steps</h2>
+<ol>
+<li>Microwave the rice per the package.</li>
+<li>Add chicken and beans; microwave 1 min.</li>
+<li>Top with salsa.</li>
+</ol></div></section><section class="page" id="p-recipes/lunch/chicken-bean-wrap"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Chicken + Black Bean Wrap</h1><p class="macros">~500 cal · 48g protein · 14g fiber · 2.5g sat fat</p><p class="mute">1 serving · 2 min · no cooking</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>4 oz rotisserie chicken breast, shredded, skin off</li>
+<li>1/2 cup black beans, rinsed</li>
+<li>1 Carb Balance (high-fiber) burrito tortilla</li>
+<li>2 tbsp salsa</li>
+<li>Optional: hot sauce, a pinch of cheese (+1-2g sat fat)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Warm the tortilla 15 sec in the microwave.</li>
+<li>Add chicken, beans, and salsa.</li>
+<li>Roll it up.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Shred the whole chicken on grocery day. It covers 3-4 lunches.</li>
+</ul></div></section><section class="page" id="p-recipes/lunch/chicken-hummus-plate"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Chicken + Hummus Plate</h1><p class="macros">~450 cal · 42g protein · 15g fiber · 2g sat fat</p><p class="mute">1 serving · 3 min · no cooking</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>4 oz rotisserie chicken breast, skin off</li>
+<li>1/4 cup hummus</li>
+<li>1 bell pepper, sliced</li>
+<li>1 Carb Balance tortilla</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Slice the pepper.</li>
+<li>Spread hummus on the tortilla, add chicken and pepper, or dip.</li>
+</ol></div></section><section class="page" id="p-recipes/lunch/overnight-oats"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Overnight Oats</h1><p class="macros">~450 cal · 42g protein · 11g fiber · 1g sat fat</p><p class="mute">1 serving · 3 min the night before</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1/2 cup oats</li>
+<li>1 scoop protein powder (vanilla works best)</li>
+<li>1/2 cup nonfat Greek yogurt</li>
+<li>1/2 cup unsweetened almond milk or water</li>
+<li>1 tbsp chia seeds</li>
+<li>1/2 cup berries (frozen can go in overnight)</li>
+<li>Dash of cinnamon</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Mix everything except fresh fruit in a jar.</li>
+<li>Refrigerate overnight.</li>
+<li>Add fresh fruit at lunch. Too thick? Add a splash of milk.</li>
+</ol>
+<h2>Swaps</h2>
+<ul>
+<li>No chia: -60 cal, -5g fiber.</li>
+<li>1 tbsp peanut butter: +95 cal, +1.5g sat fat.</li>
+<li>Make 2-3 jars at once.</li>
+</ul></div></section><section class="page" id="p-recipes/lunch/tuna-bean-bowl"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Tuna + Bean Bowl</h1><p class="macros">~600 cal · 75g protein · 18-20g fiber · 1g sat fat</p><p class="mute">1 serving · 3 min · no cooking</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>2 cans tuna in water, drained</li>
+<li>1 can black beans or cannellini (white) beans, rinsed</li>
+<li>Salt, pepper, garlic powder</li>
+<li>Optional: hot sauce, mustard, lemon, 1 tsp olive oil (+40 cal)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Rinse the beans in a strainer. Black beans: microwave 1 min. Cannellini: fine cold.</li>
+<li>Add the tuna and break it up with a fork.</li>
+<li>Season and mix.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>600 cal is from your labels (2 cans tuna + a full can of beans).</li>
+<li>Cannellini have about the same calories and protein, a little less fiber.</li>
+</ul></div></section><section class="page" id="p-recipes/lunch/yogurt-protein-bowl"><a class="back" href="#recipes/lunch">&lsaquo; Breakfast / Lunch</a><h1>Yogurt Protein Bowl</h1><p class="macros">Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein</p><p class="mute">1 serving · 1 min · no cooking</p><div class="card"><h2>Ingredients - lunch size</h2>
+<ul>
+<li>1 1/2 cups nonfat Greek yogurt</li>
+<li>1 scoop protein powder, stirred in</li>
+<li>1 cup berries</li>
+<li>1 tbsp chia seeds</li>
+<li>1/2 oz walnuts (about 7 halves)</li>
+</ul>
+<h2>Ingredients - snack size</h2>
+<ul>
+<li>1 cup nonfat Greek yogurt</li>
+<li>1/2 scoop protein powder</li>
+<li>1/2 cup berries</li>
+<li>Optional: 1/4 cup dry oats (+75 cal, +2g fiber)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Stir the protein powder into the yogurt until smooth.</li>
+<li>Top with the rest.</li>
+</ol></div></section><section class="page" id="p-recipes/snack/apple-almond-butter"><a class="back" href="#recipes/snack">&lsaquo; Snacks</a><h1>Apple + Almond Butter</h1><p class="macros">~200 cal · 4g protein · 6g fiber · 1g sat fat</p><p class="mute">1 serving · 1 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1 medium apple</li>
+<li>1 tbsp almond butter (measure it - it adds up fast)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Slice the apple and dip.</li>
+</ol></div></section><section class="page" id="p-recipes/snack/protein-shake"><a class="back" href="#recipes/snack">&lsaquo; Snacks</a><h1>Protein Shake</h1><p class="macros">~280 cal · 27g protein · 9g fiber · 0.5g sat fat</p><p class="mute">1 serving · 2 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1 scoop protein powder</li>
+<li>1 cup frozen berries</li>
+<li>1 cup unsweetened almond milk (or water)</li>
+<li>1 tbsp chia seeds</li>
+<li>Optional: 5g creatine</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Blend 30 seconds. (Shaker bottle works without the berries and chia.)</li>
+</ol>
+<h2>Swaps</h2>
+<ul>
+<li>No chia: ~220 cal, 4g fiber.</li>
+</ul></div></section><section class="page" id="p-recipes/dinner/air-fryer-chicken"><a class="back" href="#recipes/dinner">&lsaquo; Dinners</a><h1>Air Fryer Chicken, Rice + Broccoli</h1><p class="macros">~560 cal · 58g protein · 9g fiber · 1.5g sat fat</p><p class="mute">2 servings · 20 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1 lb chicken tenderloins (frozen is fine)</li>
+<li>2 cups cooked brown rice (1 cup per serving)</li>
+<li>4 cups broccoli, fresh or frozen</li>
+<li>2 tsp olive oil</li>
+<li>Salt, pepper, garlic powder, paprika</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Season the chicken. Air fry at 400°F for 12-15 min, flipping halfway (add 2-3 min from frozen).</li>
+<li>Toss broccoli with the oil and seasoning; air fry the last 5-6 min, or steam.</li>
+<li>Microwave or cook the rice.</li>
+<li>Chicken is done at 165°F inside.</li>
+</ol></div></section><section class="page" id="p-recipes/dinner/chicken-burrito-bowl"><a class="back" href="#recipes/dinner">&lsaquo; Dinners</a><h1>Chicken Burrito Bowl</h1><p class="macros">~550 cal · 50g protein · 12g fiber · 2g sat fat</p><p class="mute">2 servings · 15 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>2 cans chicken, drained</li>
+<li>1 can black beans, rinsed</li>
+<li>1 can Rotel</li>
+<li>2 cups cooked brown rice</li>
+<li>Salsa, hot sauce</li>
+<li>Optional: 2 tbsp shredded cheese per bowl (+2-3g sat fat)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Heat chicken, beans, and Rotel together in a pan, 5 min.</li>
+<li>Serve over the rice; top with salsa.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Keeps 2-3 days in the fridge.</li>
+</ul></div></section><section class="page" id="p-recipes/dinner/egg-white-scramble"><a class="back" href="#recipes/dinner">&lsaquo; Dinners</a><h1>Egg White Scramble</h1><p class="macros">~350 cal · 38g protein · 15g fiber · 2g sat fat</p><p class="mute">1 serving · 5 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1 whole egg + 1 cup liquid egg whites</li>
+<li>1 cup frozen peppers, onions, or spinach</li>
+<li>1 Carb Balance tortilla</li>
+<li>Salsa or hot sauce</li>
+<li>Optional: 2 tbsp light cheese (+2g sat fat)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Cook the veggies in a nonstick pan until warm.</li>
+<li>Add the egg and whites; stir until set.</li>
+<li>Wrap in the tortilla, or eat it on the side, with salsa.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>The lighter way to do a breakfast burrito: about 5g less sat fat than eggs + cheese.</li>
+</ul></div></section><section class="page" id="p-recipes/dinner/turkey-taco-wraps"><a class="back" href="#recipes/dinner">&lsaquo; Dinners</a><h1>Turkey Taco Wraps</h1><p class="macros">~450 cal · 58g protein · 14g fiber · 2.5g sat fat</p><p class="mute">3 servings · 15 min</p><div class="card"><h2>Ingredients</h2>
+<ul>
+<li>1.5 lb 99% lean ground turkey</li>
+<li>1 packet taco seasoning (or chili powder, cumin, garlic powder, paprika)</li>
+<li>6 Carb Balance taco-size tortillas (2 per serving)</li>
+<li>Salsa or Rotel</li>
+<li>Optional: 2 tbsp light shredded cheese per serving</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Brown the turkey in a skillet.</li>
+<li>Add the seasoning and 1/2 cup water; simmer 5 min.</li>
+<li>Fill the tortillas and top with salsa.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Add frozen peppers and onions to the meat for bulk.</li>
+<li>Leftovers cover 2 more meals.</li>
+</ul></div></section><section class="page" id="p-workout"><h1>Workout Plan - Off-Season Restart (from 2026-11-30)</h1>
 <p>Home, ~10 AM during meetings (low noise). Dumbbells 5-25 lb + resistance band.
 Pitcher / CF, plus tennis when available. Trouble spots: <strong>back, knees, throwing shoulder,
 hamstrings</strong>. Currently coming back from 5 weeks off, back tightness, and a foot cut.</p>
@@ -324,7 +468,48 @@ pain is worth seeing a PT or doctor.</em></p><h1>Baseball Warm-Up Routine</h1>
 <li>Keep everything controlled, nothing explosive until you've thrown</li>
 <li>If hamstring feels tight during warm-up, add extra leg swings and take the jog slower</li>
 <li>Stretch hamstrings AFTER the game (hold 30 sec each side)</li>
-</ul></main><main id="tab-groceries" class="pane"><h1>Grocery List - Wednesday 12/2</h1>
+</ul></section><section class="page" id="p-week"><h1>Week of 2026-11-30 (Mon) -&gt; 12-06 (Sun) - restart</h1><a class="day" data-date="2026-11-30" href="#today/2026-11-30"><h3>Mon 11/30</h3><p><b>Meal 1:</b> Tuna + white (cannellini) bean bowl</p><p><b>Dinner:</b> Wife: breakfast burrito (1)</p><p><b>Snack:</b> Yogurt protein bowl</p><p><b>Move:</b> <strong>Walk 20-30 min</strong> (first in 5 weeks)</p></a><a class="day" data-date="2026-12-01" href="#today/2026-12-01"><h3>Tue 12/1</h3><p><b>Meal 1:</b> <strong>FAST</strong> - water + black coffee</p><p><b>Dinner:</b> Wife: breakfast burrito (1) - breaks the fast</p><p><b>Snack:</b> Protein shake if hungry</p><p><b>Move:</b> Walk 20-30 min, easy</p></a><a class="day" data-date="2026-12-02" href="#today/2026-12-02"><h3>Wed 12/2</h3><p><b>Meal 1:</b> Overnight oats (make Tue night)</p><p><b>Dinner:</b> Wife: fish tacos (likely) or chili</p><p><b>Snack:</b> Yogurt + berries</p><p><b>Move:</b> Groceries AM. Walk + <strong>light strength</strong> (warm-up + 1 round)</p></a><a class="day" data-date="2026-12-03" href="#today/2026-12-03"><h3>Thu 12/3</h3><p><b>Meal 1:</b> Rotisserie chicken + black bean wrap</p><p><b>Dinner:</b> <strong>Eating out</strong></p><p><b>Snack:</b> Skip</p><p><b>Move:</b> <strong>Weigh-in.</strong> Walk + mobility</p></a><a class="day" data-date="2026-12-04" href="#today/2026-12-04"><h3>Fri 12/4</h3><p><b>Meal 1:</b> Chicken + black bean bowl</p><p><b>Dinner:</b> <strong>Date night</strong> (usual)</p><p><b>Snack:</b> Skip</p><p><b>Move:</b> Walk + <strong>light strength</strong> (1 round)</p></a><a class="day" data-date="2026-12-05" href="#today/2026-12-05"><h3>Sat 12/5</h3><p><b>Meal 1:</b> Chicken + black bean wrap</p><p><b>Dinner:</b> Chili? / date night if moved</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Walk</p></a><a class="day" data-date="2026-12-06" href="#today/2026-12-06"><h3>Sun 12/6</h3><p><b>Meal 1:</b> Overnight oats</p><p><b>Dinner:</b> TBD</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Rest or easy walk</p></a><p>Rules and targets: <code>plan.md</code>. Eating window <strong>12:00-7:00 PM</strong>.
+Groceries <strong>Wednesday morning</strong> (list: <code>groceries/2026-12-02.md</code>).</p>
+<h2>Recipes</h2>
+<p>Every lunch, snack, and dinner recipe is in the Recipes tab (<code>recipes/</code>). Swap any
+Meal 1 or snack for another one from the same list.</p>
+<h2>Breakfast burritos (wife's)</h2>
+<p>Eggs + potatoes + cheese in a flour tortilla is roughly <strong>550-650 cal, ~25g protein,
+~10-12g sat fat</strong> each. Most of the sat fat is the cheese and yolks.
+- <strong>Have one</strong>, not two. One fits the 13g sat fat limit because Meal 1 and the snack are clean.
+- Add salsa or hot sauce. Ask for light cheese on yours if she's open to it.
+- Still hungry: Greek yogurt + berries, not a second burrito.</p>
+<h2>Thursday eating out</h2>
+<ul>
+<li>Meal 1 stays clean (chicken wrap), so dinner has room: ~800-1,000 cal and ~8-10g sat fat.</li>
+<li>Order: grilled chicken or fish, a bowl or sandwich, beans/rice/vegetables on the side.</li>
+<li>Avoid: fried items, burgers with cheese, creamy sauces, loaded fries.</li>
+<li>Drinks: light beer or a spirit with a zero-cal mixer, 2 max.</li>
+</ul>
+<h2>Planned totals</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th style="text-align: right;">Calories</th>
+<th style="text-align: right;">Protein</th>
+<th style="text-align: right;">Fiber</th>
+<th style="text-align: right;">Sat fat</th>
+<th>Meals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon 11/30</td>
+<td style="text-align: right;">~1,600</td>
+<td style="text-align: right;">~145g</td>
+<td style="text-align: right;">~31g (+6 Metamucil)</td>
+<td style="text-align: right;">~12g</td>
+<td>Tuna bowl (600, label) + 1 burrito + yogurt bowl</td>
+</tr>
+</tbody>
+</table></div>
+<p>Actual totals and the Thursday weigh-in go in <code>Health Tracker.xlsx</code> on OneDrive.</p></section><section class="page" id="p-groceries"><h1>Grocery List - Wednesday 12/2</h1>
 <p>Covers Meal 1 and snacks through about Tue 12/8. Check off what's already in the house.</p>
 <h2>Protein</h2>
 <ul>
@@ -365,7 +550,7 @@ pain is worth seeing a PT or doctor.</em></p><h1>Baseball Warm-Up Routine</h1>
 <li class="task"><label><input type="checkbox" data-key="g:Extra can of beans for the chili"> <span>Extra can of beans for the chili</span></label></li>
 <li class="task"><label><input type="checkbox" data-key="g:White fish (cod or tilapia) to bake, not fried"> <span>White fish (cod or tilapia) to bake, not fried</span></label></li>
 <li class="task"><label><input type="checkbox" data-key="g:Shredded cabbage / slaw mix, corn tortillas"> <span>Shredded cabbage / slaw mix, corn tortillas</span></label></li>
-</ul><button id="clear-g">Uncheck all</button></main><main id="tab-plan" class="pane"><h1>Current Plan (restart, Nov 30 2026)</h1>
+</ul><button id="clear-g">Uncheck all</button></section><section class="page" id="p-plan"><h1>Current Plan (restart, Nov 30 2026)</h1>
 <p>This file is the source of truth for how each day runs.</p>
 <p>Personal numbers (weigh-ins, BP, labs, daily food totals, injury notes) are <strong>not in
 this repo</strong>. They live in <code>Health Tracker.xlsx</code> in the Personal/Health folder on OneDrive.</p>
@@ -590,213 +775,7 @@ back-friendly until the back is pain-free for a week).
 <li><strong>Thursday:</strong> eating-out night. Meal 1 stays clean so dinner has room.</li>
 <li><strong>Groceries:</strong> Wednesday morning. Build the list Tuesday night and ask the wife's meals for the coming days.</li>
 <li><strong>Date night:</strong> usually Friday, sometimes Saturday. Meal 1 stays clean that day.</li>
-</ul></main><main id="tab-recipes" class="pane"><h1>Recipes</h1><div class="jumps"><div class="jump"><b>Meal 1 (lunch)</b><a href="#" data-r="chicken-bean-bowl">Chicken + Black Bean Bowl</a><a href="#" data-r="chicken-bean-wrap">Chicken + Black Bean Wrap</a><a href="#" data-r="chicken-hummus-plate">Chicken + Hummus Plate</a><a href="#" data-r="overnight-oats">Overnight Oats</a><a href="#" data-r="tuna-bean-bowl">Tuna + Bean Bowl</a><a href="#" data-r="yogurt-protein-bowl">Yogurt Protein Bowl</a></div><div class="jump"><b>Snacks</b><a href="#" data-r="yogurt-protein-bowl">Yogurt Protein Bowl</a><a href="#" data-r="apple-almond-butter">Apple + Almond Butter</a><a href="#" data-r="protein-shake">Protein Shake</a></div><div class="jump"><b>Dinners</b><a href="#" data-r="air-fryer-chicken">Air Fryer Chicken, Rice + Broccoli</a><a href="#" data-r="chicken-burrito-bowl">Chicken Burrito Bowl</a><a href="#" data-r="egg-white-scramble">Egg White Scramble</a><a href="#" data-r="turkey-taco-wraps">Turkey Taco Wraps</a></div></div><h2 id="cat-lunch">Meal 1 (lunch)</h2><details class="recipe" id="r-chicken-bean-bowl"><summary>Chicken + Black Bean Bowl<span class="macros">~480 cal · 45g protein · 11g fiber · 2g sat fat</span><span class="mute">1 serving · 3 min · microwave</span></summary><h2>Ingredients</h2>
-<ul>
-<li>4 oz rotisserie chicken breast, skin off</li>
-<li>1/2 cup black beans, rinsed</li>
-<li>1/2 cup microwave brown rice or quinoa</li>
-<li>Salsa, hot sauce</li>
-<li>Optional: bell pepper, cut up</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Microwave the rice per the package.</li>
-<li>Add chicken and beans; microwave 1 min.</li>
-<li>Top with salsa.</li>
-</ol></details><details class="recipe" id="r-chicken-bean-wrap"><summary>Chicken + Black Bean Wrap<span class="macros">~500 cal · 48g protein · 14g fiber · 2.5g sat fat</span><span class="mute">1 serving · 2 min · no cooking</span></summary><h2>Ingredients</h2>
-<ul>
-<li>4 oz rotisserie chicken breast, shredded, skin off</li>
-<li>1/2 cup black beans, rinsed</li>
-<li>1 Carb Balance (high-fiber) burrito tortilla</li>
-<li>2 tbsp salsa</li>
-<li>Optional: hot sauce, a pinch of cheese (+1-2g sat fat)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Warm the tortilla 15 sec in the microwave.</li>
-<li>Add chicken, beans, and salsa.</li>
-<li>Roll it up.</li>
-</ol>
-<h2>Notes</h2>
-<ul>
-<li>Shred the whole chicken on grocery day. It covers 3-4 lunches.</li>
-</ul></details><details class="recipe" id="r-chicken-hummus-plate"><summary>Chicken + Hummus Plate<span class="macros">~450 cal · 42g protein · 15g fiber · 2g sat fat</span><span class="mute">1 serving · 3 min · no cooking</span></summary><h2>Ingredients</h2>
-<ul>
-<li>4 oz rotisserie chicken breast, skin off</li>
-<li>1/4 cup hummus</li>
-<li>1 bell pepper, sliced</li>
-<li>1 Carb Balance tortilla</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Slice the pepper.</li>
-<li>Spread hummus on the tortilla, add chicken and pepper, or dip.</li>
-</ol></details><details class="recipe" id="r-overnight-oats"><summary>Overnight Oats<span class="macros">~450 cal · 42g protein · 11g fiber · 1g sat fat</span><span class="mute">1 serving · 3 min the night before</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1/2 cup oats</li>
-<li>1 scoop protein powder (vanilla works best)</li>
-<li>1/2 cup nonfat Greek yogurt</li>
-<li>1/2 cup unsweetened almond milk or water</li>
-<li>1 tbsp chia seeds</li>
-<li>1/2 cup berries (frozen can go in overnight)</li>
-<li>Dash of cinnamon</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Mix everything except fresh fruit in a jar.</li>
-<li>Refrigerate overnight.</li>
-<li>Add fresh fruit at lunch. Too thick? Add a splash of milk.</li>
-</ol>
-<h2>Swaps</h2>
-<ul>
-<li>No chia: -60 cal, -5g fiber.</li>
-<li>1 tbsp peanut butter: +95 cal, +1.5g sat fat.</li>
-<li>Make 2-3 jars at once.</li>
-</ul></details><details class="recipe" id="r-tuna-bean-bowl"><summary>Tuna + Bean Bowl<span class="macros">~600 cal · 75g protein · 18-20g fiber · 1g sat fat</span><span class="mute">1 serving · 3 min · no cooking</span></summary><h2>Ingredients</h2>
-<ul>
-<li>2 cans tuna in water, drained</li>
-<li>1 can black beans or cannellini (white) beans, rinsed</li>
-<li>Salt, pepper, garlic powder</li>
-<li>Optional: hot sauce, mustard, lemon, 1 tsp olive oil (+40 cal)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Rinse the beans in a strainer. Black beans: microwave 1 min. Cannellini: fine cold.</li>
-<li>Add the tuna and break it up with a fork.</li>
-<li>Season and mix.</li>
-</ol>
-<h2>Notes</h2>
-<ul>
-<li>600 cal is from your labels (2 cans tuna + a full can of beans).</li>
-<li>Cannellini have about the same calories and protein, a little less fiber.</li>
-</ul></details><details class="recipe" id="r-yogurt-protein-bowl"><summary>Yogurt Protein Bowl<span class="macros">Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein</span><span class="mute">1 serving · 1 min · no cooking</span></summary><h2>Ingredients - lunch size</h2>
-<ul>
-<li>1 1/2 cups nonfat Greek yogurt</li>
-<li>1 scoop protein powder, stirred in</li>
-<li>1 cup berries</li>
-<li>1 tbsp chia seeds</li>
-<li>1/2 oz walnuts (about 7 halves)</li>
-</ul>
-<h2>Ingredients - snack size</h2>
-<ul>
-<li>1 cup nonfat Greek yogurt</li>
-<li>1/2 scoop protein powder</li>
-<li>1/2 cup berries</li>
-<li>Optional: 1/4 cup dry oats (+75 cal, +2g fiber)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Stir the protein powder into the yogurt until smooth.</li>
-<li>Top with the rest.</li>
-</ol></details><h2 id="cat-snack">Snacks</h2><details class="recipe" id="r-yogurt-protein-bowl--snack"><summary>Yogurt Protein Bowl<span class="macros">Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein</span><span class="mute">1 serving · 1 min · no cooking</span></summary><h2>Ingredients - lunch size</h2>
-<ul>
-<li>1 1/2 cups nonfat Greek yogurt</li>
-<li>1 scoop protein powder, stirred in</li>
-<li>1 cup berries</li>
-<li>1 tbsp chia seeds</li>
-<li>1/2 oz walnuts (about 7 halves)</li>
-</ul>
-<h2>Ingredients - snack size</h2>
-<ul>
-<li>1 cup nonfat Greek yogurt</li>
-<li>1/2 scoop protein powder</li>
-<li>1/2 cup berries</li>
-<li>Optional: 1/4 cup dry oats (+75 cal, +2g fiber)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Stir the protein powder into the yogurt until smooth.</li>
-<li>Top with the rest.</li>
-</ol></details><details class="recipe" id="r-apple-almond-butter"><summary>Apple + Almond Butter<span class="macros">~200 cal · 4g protein · 6g fiber · 1g sat fat</span><span class="mute">1 serving · 1 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1 medium apple</li>
-<li>1 tbsp almond butter (measure it - it adds up fast)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Slice the apple and dip.</li>
-</ol></details><details class="recipe" id="r-protein-shake"><summary>Protein Shake<span class="macros">~280 cal · 27g protein · 9g fiber · 0.5g sat fat</span><span class="mute">1 serving · 2 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1 scoop protein powder</li>
-<li>1 cup frozen berries</li>
-<li>1 cup unsweetened almond milk (or water)</li>
-<li>1 tbsp chia seeds</li>
-<li>Optional: 5g creatine</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Blend 30 seconds. (Shaker bottle works without the berries and chia.)</li>
-</ol>
-<h2>Swaps</h2>
-<ul>
-<li>No chia: ~220 cal, 4g fiber.</li>
-</ul></details><h2 id="cat-dinner">Dinners</h2><details class="recipe" id="r-air-fryer-chicken"><summary>Air Fryer Chicken, Rice + Broccoli<span class="macros">~560 cal · 58g protein · 9g fiber · 1.5g sat fat</span><span class="mute">2 servings · 20 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1 lb chicken tenderloins (frozen is fine)</li>
-<li>2 cups cooked brown rice (1 cup per serving)</li>
-<li>4 cups broccoli, fresh or frozen</li>
-<li>2 tsp olive oil</li>
-<li>Salt, pepper, garlic powder, paprika</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Season the chicken. Air fry at 400°F for 12-15 min, flipping halfway (add 2-3 min from frozen).</li>
-<li>Toss broccoli with the oil and seasoning; air fry the last 5-6 min, or steam.</li>
-<li>Microwave or cook the rice.</li>
-<li>Chicken is done at 165°F inside.</li>
-</ol></details><details class="recipe" id="r-chicken-burrito-bowl"><summary>Chicken Burrito Bowl<span class="macros">~550 cal · 50g protein · 12g fiber · 2g sat fat</span><span class="mute">2 servings · 15 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>2 cans chicken, drained</li>
-<li>1 can black beans, rinsed</li>
-<li>1 can Rotel</li>
-<li>2 cups cooked brown rice</li>
-<li>Salsa, hot sauce</li>
-<li>Optional: 2 tbsp shredded cheese per bowl (+2-3g sat fat)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Heat chicken, beans, and Rotel together in a pan, 5 min.</li>
-<li>Serve over the rice; top with salsa.</li>
-</ol>
-<h2>Notes</h2>
-<ul>
-<li>Keeps 2-3 days in the fridge.</li>
-</ul></details><details class="recipe" id="r-egg-white-scramble"><summary>Egg White Scramble<span class="macros">~350 cal · 38g protein · 15g fiber · 2g sat fat</span><span class="mute">1 serving · 5 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1 whole egg + 1 cup liquid egg whites</li>
-<li>1 cup frozen peppers, onions, or spinach</li>
-<li>1 Carb Balance tortilla</li>
-<li>Salsa or hot sauce</li>
-<li>Optional: 2 tbsp light cheese (+2g sat fat)</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Cook the veggies in a nonstick pan until warm.</li>
-<li>Add the egg and whites; stir until set.</li>
-<li>Wrap in the tortilla, or eat it on the side, with salsa.</li>
-</ol>
-<h2>Notes</h2>
-<ul>
-<li>The lighter way to do a breakfast burrito: about 5g less sat fat than eggs + cheese.</li>
-</ul></details><details class="recipe" id="r-turkey-taco-wraps"><summary>Turkey Taco Wraps<span class="macros">~450 cal · 58g protein · 14g fiber · 2.5g sat fat</span><span class="mute">3 servings · 15 min</span></summary><h2>Ingredients</h2>
-<ul>
-<li>1.5 lb 99% lean ground turkey</li>
-<li>1 packet taco seasoning (or chili powder, cumin, garlic powder, paprika)</li>
-<li>6 Carb Balance taco-size tortillas (2 per serving)</li>
-<li>Salsa or Rotel</li>
-<li>Optional: 2 tbsp light shredded cheese per serving</li>
-</ul>
-<h2>Steps</h2>
-<ol>
-<li>Brown the turkey in a skillet.</li>
-<li>Add the seasoning and 1/2 cup water; simmer 5 min.</li>
-<li>Fill the tortillas and top with salsa.</li>
-</ol>
-<h2>Notes</h2>
-<ul>
-<li>Add frozen peppers and onions to the meat for bulk.</li>
-<li>Leftovers cover 2 more meals.</li>
-</ul></details><h2>Food</h2><details><summary>Preferences</summary><h1>Food Preferences — Updated for Cholesterol Plan</h1>
+</ul><details class="card"><summary>Food preferences</summary><h1>Food Preferences — Updated for Cholesterol Plan</h1>
 <h2>Proteins (PRIORITIZE)</h2>
 <ul>
 <li>Chicken breast / tenderloins (skinless)</li>
@@ -912,7 +891,7 @@ back-friendly until the back is pain-free for a week).
 - Hummus
 - Flax seeds
 - Whole wheat tortillas
-- Almond butter</p></details><details><summary>Restaurants</summary><h1>Restaurant Go-To Meals</h1>
+- Almond butter</p></details><details class="card"><summary>Restaurant picks</summary><h1>Restaurant Go-To Meals</h1>
 <h2>Key: 🔴 = Usual order | 🟢 = Healthy option</h2>
 <hr />
 <h2>Chipotle</h2>
@@ -1323,46 +1302,47 @@ back-friendly until the back is pain-free for a week).
 - Grilled chicken or fish
 - No cheese, no cream sauces, no fried
 - Ask for veggies/beans instead of fries
-- Sauce on the side</p></details></main>
-<nav><button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="workout">Workout</button><button data-tab="groceries">Groceries</button><button data-tab="plan">Plan</button><button data-tab="recipes">Recipes</button></nav>
+- Sauce on the side</p></details></section>
 <script>
-const D = {"days": [{"date": "2026-11-30", "label": "Mon 11/30", "meal1": "Tuna + white (cannellini) bean bowl", "dinner": "Wife: breakfast burrito (1)", "snack": "Yogurt protein bowl", "move": "<strong>Walk 20-30 min<\/strong> (first in 5 weeks)", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-01", "label": "Tue 12/1", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife: breakfast burrito (1) - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk 20-30 min, easy", "fast": true, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-02", "label": "Wed 12/2", "meal1": "Overnight oats (make Tue night)", "dinner": "Wife: fish tacos (likely) or chili", "snack": "Yogurt + berries", "move": "Groceries AM. Walk + <strong>light strength<\/strong> (warm-up + 1 round)", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-03", "label": "Thu 12/3", "meal1": "Rotisserie chicken + black bean wrap", "dinner": "<strong>Eating out<\/strong>", "snack": "Skip", "move": "<strong>Weigh-in.<\/strong> Walk + mobility", "fast": false, "strength": false, "eatout": true, "date_night": false}, {"date": "2026-12-04", "label": "Fri 12/4", "meal1": "Chicken + black bean bowl", "dinner": "<strong>Date night<\/strong> (usual)", "snack": "Skip", "move": "Walk + <strong>light strength<\/strong> (1 round)", "fast": false, "strength": true, "eatout": false, "date_night": true}, {"date": "2026-12-05", "label": "Sat 12/5", "meal1": "Chicken + black bean wrap", "dinner": "Chili? / date night if moved", "snack": "Protein shake", "move": "Walk", "fast": false, "strength": false, "eatout": false, "date_night": true}, {"date": "2026-12-06", "label": "Sun 12/6", "meal1": "Overnight oats", "dinner": "TBD", "snack": "Protein shake", "move": "Rest or easy walk", "fast": false, "strength": false, "eatout": false, "date_night": false}], "session": "<h2>The session (~20-25 min)<\/h2>\n<h3>Warm-up - 4 min, every time<\/h3>\n<ul>\n<li>March in place - 1 min<\/li>\n<li>Cat-cow - 8 slow reps (loosens the back)<\/li>\n<li>Glute bridge - 10<\/li>\n<li>Band pull-aparts - 15<\/li>\n<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher<\/strong>)<\/li>\n<\/ul>\n<h3>Circuit (1 round in week 1, then 2-3)<\/h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Exercise<\/th>\n<th>Reps<\/th>\n<th>Notes<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Goblet squat to a chair<\/td>\n<td>10<\/td>\n<td>Chair limits depth, easy on knees and back<\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Glute bridge (dumbbell on hips from week 2)<\/td>\n<td>12<\/td>\n<td>Stands in for the deadlift while the back heals<\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Dumbbell floor press<\/td>\n<td>10<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-arm row, hand on a chair<\/td>\n<td>10 each<\/td>\n<td>Flat back<\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Bird-dog, 3-sec hold<\/td>\n<td>6 each side<\/td>\n<td>Back stability<\/td>\n<\/tr>\n<tr>\n<td>6<\/td>\n<td>Dead bug<\/td>\n<td>8 each side<\/td>\n<td>Lower back pressed into the floor<\/td>\n<\/tr>\n<tr>\n<td>7<\/td>\n<td>Side plank (knees down to start)<\/td>\n<td>20 sec each<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<h3>Cooldown - 2 min<\/h3>\n<ul>\n<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.<\/li>\n<\/ul>", "recipes": [{"id": "chicken-bean-bowl", "title": "Chicken + Black Bean Bowl", "macros": "~480 cal \u00b7 45g protein \u00b7 11g fiber \u00b7 2g sat fat", "match": "chicken \\+ black bean bowl|chicken bean bowl", "cats": ["lunch"]}, {"id": "chicken-bean-wrap", "title": "Chicken + Black Bean Wrap", "macros": "~500 cal \u00b7 48g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "wrap", "cats": ["lunch"]}, {"id": "chicken-hummus-plate", "title": "Chicken + Hummus Plate", "macros": "~450 cal \u00b7 42g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "hummus", "cats": ["lunch"]}, {"id": "overnight-oats", "title": "Overnight Oats", "macros": "~450 cal \u00b7 42g protein \u00b7 11g fiber \u00b7 1g sat fat", "match": "overnight oats|\\boats\\b", "cats": ["lunch"]}, {"id": "tuna-bean-bowl", "title": "Tuna + Bean Bowl", "macros": "~600 cal \u00b7 75g protein \u00b7 18-20g fiber \u00b7 1g sat fat", "match": "tuna", "cats": ["lunch"]}, {"id": "yogurt-protein-bowl", "title": "Yogurt Protein Bowl", "macros": "Lunch: ~530 cal \u00b7 60g protein \u00b7 10g fiber \u00b7 1g sat fat / Snack: ~250 cal \u00b7 35g protein", "match": "yogurt", "cats": ["lunch", "snack"]}, {"id": "apple-almond-butter", "title": "Apple + Almond Butter", "macros": "~200 cal \u00b7 4g protein \u00b7 6g fiber \u00b7 1g sat fat", "match": "apple", "cats": ["snack"]}, {"id": "protein-shake", "title": "Protein Shake", "macros": "~280 cal \u00b7 27g protein \u00b7 9g fiber \u00b7 0.5g sat fat", "match": "shake", "cats": ["snack"]}, {"id": "air-fryer-chicken", "title": "Air Fryer Chicken, Rice + Broccoli", "macros": "~560 cal \u00b7 58g protein \u00b7 9g fiber \u00b7 1.5g sat fat", "match": "air fryer", "cats": ["dinner"]}, {"id": "chicken-burrito-bowl", "title": "Chicken Burrito Bowl", "macros": "~550 cal \u00b7 50g protein \u00b7 12g fiber \u00b7 2g sat fat", "match": "burrito bowl", "cats": ["dinner"]}, {"id": "egg-white-scramble", "title": "Egg White Scramble", "macros": "~350 cal \u00b7 38g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "scramble", "cats": ["dinner"]}, {"id": "turkey-taco-wraps", "title": "Turkey Taco Wraps", "macros": "~450 cal \u00b7 58g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "turkey taco", "cats": ["dinner"]}], "built": "Mon Nov 30, 10:50 AM"};
+const D = {"days": [{"date": "2026-11-30", "label": "Mon 11/30", "meal1": "Tuna + white (cannellini) bean bowl", "dinner": "Wife: breakfast burrito (1)", "snack": "Yogurt protein bowl", "move": "<strong>Walk 20-30 min<\/strong> (first in 5 weeks)", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-01", "label": "Tue 12/1", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife: breakfast burrito (1) - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk 20-30 min, easy", "fast": true, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-02", "label": "Wed 12/2", "meal1": "Overnight oats (make Tue night)", "dinner": "Wife: fish tacos (likely) or chili", "snack": "Yogurt + berries", "move": "Groceries AM. Walk + <strong>light strength<\/strong> (warm-up + 1 round)", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-03", "label": "Thu 12/3", "meal1": "Rotisserie chicken + black bean wrap", "dinner": "<strong>Eating out<\/strong>", "snack": "Skip", "move": "<strong>Weigh-in.<\/strong> Walk + mobility", "fast": false, "strength": false, "eatout": true, "date_night": false}, {"date": "2026-12-04", "label": "Fri 12/4", "meal1": "Chicken + black bean bowl", "dinner": "<strong>Date night<\/strong> (usual)", "snack": "Skip", "move": "Walk + <strong>light strength<\/strong> (1 round)", "fast": false, "strength": true, "eatout": false, "date_night": true}, {"date": "2026-12-05", "label": "Sat 12/5", "meal1": "Chicken + black bean wrap", "dinner": "Chili? / date night if moved", "snack": "Protein shake", "move": "Walk", "fast": false, "strength": false, "eatout": false, "date_night": true}, {"date": "2026-12-06", "label": "Sun 12/6", "meal1": "Overnight oats", "dinner": "TBD", "snack": "Protein shake", "move": "Rest or easy walk", "fast": false, "strength": false, "eatout": false, "date_night": false}], "session": "<h2>The session (~20-25 min)<\/h2>\n<h3>Warm-up - 4 min, every time<\/h3>\n<ul>\n<li>March in place - 1 min<\/li>\n<li>Cat-cow - 8 slow reps (loosens the back)<\/li>\n<li>Glute bridge - 10<\/li>\n<li>Band pull-aparts - 15<\/li>\n<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher<\/strong>)<\/li>\n<\/ul>\n<h3>Circuit (1 round in week 1, then 2-3)<\/h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Exercise<\/th>\n<th>Reps<\/th>\n<th>Notes<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Goblet squat to a chair<\/td>\n<td>10<\/td>\n<td>Chair limits depth, easy on knees and back<\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Glute bridge (dumbbell on hips from week 2)<\/td>\n<td>12<\/td>\n<td>Stands in for the deadlift while the back heals<\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Dumbbell floor press<\/td>\n<td>10<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-arm row, hand on a chair<\/td>\n<td>10 each<\/td>\n<td>Flat back<\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Bird-dog, 3-sec hold<\/td>\n<td>6 each side<\/td>\n<td>Back stability<\/td>\n<\/tr>\n<tr>\n<td>6<\/td>\n<td>Dead bug<\/td>\n<td>8 each side<\/td>\n<td>Lower back pressed into the floor<\/td>\n<\/tr>\n<tr>\n<td>7<\/td>\n<td>Side plank (knees down to start)<\/td>\n<td>20 sec each<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<h3>Cooldown - 2 min<\/h3>\n<ul>\n<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.<\/li>\n<\/ul>", "recipes": [{"id": "chicken-bean-bowl", "cat": "lunch", "title": "Chicken + Black Bean Bowl", "macros": "~480 cal \u00b7 45g protein \u00b7 11g fiber \u00b7 2g sat fat", "match": "chicken \\+ black bean bowl|chicken bean bowl"}, {"id": "chicken-bean-wrap", "cat": "lunch", "title": "Chicken + Black Bean Wrap", "macros": "~500 cal \u00b7 48g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "wrap"}, {"id": "chicken-hummus-plate", "cat": "lunch", "title": "Chicken + Hummus Plate", "macros": "~450 cal \u00b7 42g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "hummus"}, {"id": "overnight-oats", "cat": "lunch", "title": "Overnight Oats", "macros": "~450 cal \u00b7 42g protein \u00b7 11g fiber \u00b7 1g sat fat", "match": "overnight oats|\\boats\\b"}, {"id": "tuna-bean-bowl", "cat": "lunch", "title": "Tuna + Bean Bowl", "macros": "~600 cal \u00b7 75g protein \u00b7 18-20g fiber \u00b7 1g sat fat", "match": "tuna"}, {"id": "yogurt-protein-bowl", "cat": "lunch", "title": "Yogurt Protein Bowl", "macros": "Lunch: ~530 cal \u00b7 60g protein \u00b7 10g fiber \u00b7 1g sat fat / Snack: ~250 cal \u00b7 35g protein", "match": "yogurt"}, {"id": "apple-almond-butter", "cat": "snack", "title": "Apple + Almond Butter", "macros": "~200 cal \u00b7 4g protein \u00b7 6g fiber \u00b7 1g sat fat", "match": "apple"}, {"id": "protein-shake", "cat": "snack", "title": "Protein Shake", "macros": "~280 cal \u00b7 27g protein \u00b7 9g fiber \u00b7 0.5g sat fat", "match": "shake"}, {"id": "air-fryer-chicken", "cat": "dinner", "title": "Air Fryer Chicken, Rice + Broccoli", "macros": "~560 cal \u00b7 58g protein \u00b7 9g fiber \u00b7 1.5g sat fat", "match": "air fryer"}, {"id": "chicken-burrito-bowl", "cat": "dinner", "title": "Chicken Burrito Bowl", "macros": "~550 cal \u00b7 50g protein \u00b7 12g fiber \u00b7 2g sat fat", "match": "burrito bowl"}, {"id": "egg-white-scramble", "cat": "dinner", "title": "Egg White Scramble", "macros": "~350 cal \u00b7 38g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "scramble"}, {"id": "turkey-taco-wraps", "cat": "dinner", "title": "Turkey Taco Wraps", "macros": "~450 cal \u00b7 58g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "turkey taco"}], "built": "Mon Nov 30, 10:54 AM"};
 const $ = s => document.querySelector(s);
 const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let offset = 0;
-{ const m = location.hash.match(/(\d{4}-\d{2}-\d{2})/);   // #2026-12-02 opens that day
-  if (m) { const t = new Date(m[1]+'T12:00'), n = new Date(); n.setHours(12,0,0,0); offset = Math.round((t-n)/864e5); } }
-
-function show(tab){
-  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'tab-'+tab));
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.tab));
+const strip = s => s.replace(/<[^>]+>/g, '');
+const findRecipe = text => D.recipes.find(r => r.match && new RegExp(r.match, 'i').test(strip(text)));
+const recipeLinks = (text, cat) => {
+  const r = findRecipe(text);
+  return (r ? `<br><a class="go" href="#recipes/${r.cat}/${r.id}">Recipe &rsaquo;</a>` : '<br>')
+       + `<a class="go" href="#recipes/${cat}">${r ? 'Swap' : 'Recipes'} &rsaquo;</a>`;
+};
 
 function itemsFor(day, dow){
   const it = [];
   it.push(['7:00', 'Wake up, water. BP reading before coffee.']);
   if (dow === 4) it.push(['7:15', '<b>Weigh-in</b> (after bathroom, before coffee). Log it in the tracker.']);
   it.push(['8:30', day.fast ? 'Coffee - <b>black</b> (fast day)' : 'Coffee. Last caffeine by 3:30.']);
-  it.push(['Late AM', day.move + (day.strength ? ' <span class="mute">(session below)</span>' : '')]);
-  it.push(['12:00', day.fast ? '<b>Fast</b> - water + black coffee until dinner' : '<b>Meal 1:</b> ' + day.meal1]);
-  it.push(['3:30-5', '<b>Dinner:</b> ' + day.dinner]);
-  it.push(['By 7:00', '<b>Snack:</b> ' + day.snack + '. Window closes at 7.']);
+  it.push(['Late AM', day.move + (day.strength ? '<br><a class="go" href="#" data-scroll="workout-today">Today\'s workout &rsaquo;</a>' : '')]);
+  it.push(['12:00', day.fast ? '<b>Fast</b> - water + black coffee until dinner'
+                             : '<b>Meal 1:</b> ' + day.meal1 + recipeLinks(day.meal1, 'lunch')]);
+  it.push(['3:30-5', '<b>Dinner:</b> ' + day.dinner + (findRecipe(day.dinner) ? recipeLinks(day.dinner, 'dinner') : '')]);
+  it.push(['By 7:00', '<b>Snack:</b> ' + day.snack + '. Window closes at 7.' + recipeLinks(day.snack, 'snack')]);
   it.push(['Night', 'Log today in Cronometer. Metamucil before bed.']);
   if (dow === 2) it.push(['Night', 'Grocery list for tomorrow + ask what she is cooking']);
   return it;
 }
 
-function renderToday(){
-  const d = new Date(); d.setDate(d.getDate() + offset);
-  const key = iso(d), dow = d.getDay();
+function renderToday(key){
+  const now = new Date(); key = key || iso(now);
+  const d = new Date(key + 'T12:00'), dow = d.getDay();
+  const prev = new Date(d); prev.setDate(d.getDate() - 1);
+  const next = new Date(d); next.setDate(d.getDate() + 1);
+  const isToday = key === iso(now);
   const day = D.days.find(x => x.date === key);
   const title = d.toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'});
-  let h = `<div class="daynav"><button id="prev">&lsaquo;</button><div><h1>${offset===0?'Today':title}</h1>
-           <div class="mute">${offset===0?title:''}</div></div><button id="next">&rsaquo;</button></div>`;
+  let h = `<div class="daynav"><a href="#today/${iso(prev)}">&lsaquo;</a><div style="text-align:center">
+           <h1 style="margin:0">${isToday ? 'Today' : title}</h1><div class="mute">${isToday ? title : '<a href="#today">back to today</a>'}</div></div>
+           <a href="#today/${iso(next)}">&rsaquo;</a></div>`;
   if (!day){
-    h += `<p>No plan for this day yet.</p><p class="mute">The newest week file covers ${D.days.length ? D.days[0].label+' to '+D.days[D.days.length-1].label : 'nothing'}.</p>`;
+    h += `<p>No plan for this day yet.</p>`;
   } else {
     const tags = [];
     if (day.fast) tags.push('<span class="tag fast">Fast day</span>');
@@ -1376,25 +1356,10 @@ function renderToday(){
       h += `<li><label><input type="checkbox" data-key="d:${key}:${i}"><span class="t">${t}</span><span class="w">${w}</span></label></li>`;
     });
     h += '</ul>';
-    if (day.strength) h += `<details open><summary>Today's session</summary>${D.session}</details>`;
-    const strip = s => s.replace(/<[^>]+>/g, '');
-    const find = text => D.recipes.filter(r => r.match && new RegExp(r.match, 'i').test(strip(text)));
-    const slots = day.fast ? [['Dinner', day.dinner, 'dinner'], ['Snack', day.snack, 'snack']]
-                           : [['Meal 1', day.meal1, 'lunch'], ['Dinner', day.dinner, 'dinner'], ['Snack', day.snack, 'snack']];
-    h += '<h2>Recipes for today</h2><ul class="rlist">';
-    slots.forEach(([slot, text, cat]) => {
-      const hits = find(text);
-      h += `<li><span class="t">${slot}</span><span class="w">` +
-           (hits.length ? hits.map(r => `<a href="#" data-r="${r.id}">${r.title}</a><span class="macros">${r.macros}</span>`).join('')
-                        : `<span class="mute">${strip(text)} - no recipe</span>`) +
-           ` <a href="#" class="other" data-cat="${cat}">Other ${cat === 'lunch' ? 'lunch' : cat} recipes &rsaquo;</a></span></li>`;
-    });
-    h += '</ul>';
+    if (day.strength) h += `<div class="card" id="workout-today"><h2>Today's workout</h2>${D.session}</div>`;
   }
   h += `<p class="mute">Updated ${D.built}</p>`;
   $('#today').innerHTML = h;
-  $('#prev').onclick = () => { offset--; renderToday(); };
-  $('#next').onclick = () => { offset++; renderToday(); };
   wire($('#today'));
 }
 
@@ -1413,26 +1378,34 @@ function progress(){
   bar.style.width = (all.length ? 100*done/all.length : 0) + '%';
 }
 
+function route(){
+  let h = location.hash.replace(/^#/, '') || 'today';
+  route.go(h);
+}
+route.go = h => {
+  let id = h, dayKey = null;
+  const m = h.match(/^today\/(\d{4}-\d{2}-\d{2})$/);
+  if (m) { id = 'today'; dayKey = m[1]; }
+  if (!document.getElementById('p-' + id)) id = 'today';
+  if (id === 'today') renderToday(dayKey);
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  const top = id.split('/')[0];
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === top));
+  window.scrollTo(0, 0);
+};
+window.addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-scroll]'); if (!a) return;
+  e.preventDefault(); const el = document.getElementById(a.dataset.scroll); if (el) el.scrollIntoView({behavior: 'smooth'});
+});
+
 const todayKey = iso(new Date());
 document.querySelectorAll('.day').forEach(el => el.classList.toggle('today', el.dataset.date === todayKey));
-wire($('#tab-groceries'));
+wire($('#p-groceries'));
 const clr = $('#clear-g');
-if (clr) clr.onclick = () => { document.querySelectorAll('#tab-groceries input').forEach(cb => { cb.checked = false; localStorage.setItem('hp:'+cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); }); };
-renderToday();
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-r],[data-cat]'); if (!a) return;
-  e.preventDefault();
-  show('recipes');
-  if (a.dataset.r) {
-    document.querySelectorAll('#tab-recipes details.recipe').forEach(d => d.open = false);
-    const el = document.getElementById('r-' + a.dataset.r);
-    if (el) { el.open = true; el.scrollIntoView({block: 'start'}); window.scrollBy(0, -8); }
-  } else {
-    const el = document.getElementById('cat-' + a.dataset.cat); if (el) el.scrollIntoView({block: 'start'});
-  }
-});
-show((location.hash.match(/tab=(\w+)/) || [])[1] || 'today');
-{ const m = location.hash.match(/r=([\w-]+)/); if (m) { const a = document.createElement('a'); a.dataset.r = m[1]; document.body.appendChild(a); a.click(); a.remove(); } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && offset === 0) renderToday(); });
+if (clr) clr.onclick = () => document.querySelectorAll('#p-groceries input').forEach(cb => {
+  cb.checked = false; localStorage.setItem('hp:' + cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); });
+route();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && /^#?(today)?$/.test(location.hash)) route(); });
 </script>
 </body></html>

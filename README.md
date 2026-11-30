@@ -22,5 +22,6 @@ git add -A && git commit -m "..." && git push
 ```
 GitHub Pages serves the repo root from `main`.
 
-On the page, `#2026-12-02` opens a given day and `#tab=groceries` opens a tab, and `#r=overnight-oats` opens a recipe.
+Page links: `#today`, `#today/2026-12-02`, `#recipes`, `#recipes/lunch`,
+`#recipes/lunch/overnight-oats`, `#workout`, `#week`, `#groceries`, `#plan`.
 Checkboxes are saved in the phone's browser only.
