@@ -51,22 +51,23 @@ Fast day: water + black coffee until dinner, then a normal dinner.
 If Meal 1 and the snack are from the lists, protein and fiber are mostly covered before dinner.
 
 ### Meal 1 rotation (no cooking at noon)
-Numbers are estimates from typical nutrition values, not your exact brands. When a label
-is checked, it wins: update the number here.
-| Meal | Cal | Protein | Fiber | Sat fat |
-|---|--:|--:|--:|--:|
-| Chicken + black bean wrap (rotisserie chicken, Carb Balance tortilla, salsa) | ~500 | 48g | 14g | ~2.5g |
-| Overnight oats (oats, chia, protein powder, berries) | ~450 | 30g | 14g | ~2g |
-| Tuna white bean salad (2 cans tuna, cannellini, lemon, olive oil) | ~350 | 42g | 7g | ~2g |
-| Chicken + black bean bowl (microwave rice, salsa) | ~480 | 45g | 11g | ~3g |
-| Greek yogurt bowl (nonfat yogurt, berries, walnuts, chia) | ~350 | 28g | 8g | ~2g |
+Full recipes: `recipes/lunch/`, `recipes/snack/`, `recipes/dinner/` (Recipes tab on the page).
+Numbers are estimates from typical values; a checked label wins.
 
-### Snacks (by 7 PM)
-| Snack | Cal | Protein | Sat fat |
+| Meal 1 | Cal | Protein | Fiber | Sat fat |
+|---|--:|--:|--:|--:|
+| Tuna + bean bowl | ~600 | 75g | 18-20g | 1g |
+| Chicken + black bean wrap | ~500 | 48g | 14g | 2.5g |
+| Chicken + black bean bowl | ~480 | 45g | 11g | 2g |
+| Overnight oats | ~450 | 42g | 11g | 1g |
+| Chicken + hummus plate | ~450 | 42g | 15g | 2g |
+| Yogurt protein bowl (lunch size) | ~530 | 60g | 10g | 1g |
+
+| Snack (by 7 PM) | Cal | Protein | Sat fat |
 |---|--:|--:|--:|
-| Protein shake (powder, frozen berries, almond milk, chia) | ~250 | 28g | ~1g |
-| Nonfat Greek yogurt + berries | ~150 | 15g | 0g |
-| Apple + 1 tbsp almond butter | ~200 | 4g | ~1g |
+| Protein shake | ~280 | 27g | 0.5g |
+| Yogurt protein bowl (snack size) | ~250 | 35g | 0g |
+| Apple + almond butter | ~200 | 4g | 1g |
 
 ### Wife's meals - how to keep them in budget
 - **Fish tacos:** grilled/baked fish over fried; corn or Carb Balance tortillas, cabbage, salsa.

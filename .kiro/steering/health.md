@@ -16,6 +16,11 @@ details in it. Those go in `Health Tracker.xlsx` (OneDrive `Personal/Health/`), 
   "Eating out" / "Date night" in Dinner.
 - `workouts/plan.md`: program. `build.py` pulls the `## The session` section into strength days.
 - `groceries/YYYY-MM-DD.md`: `- [ ]` items become checkboxes on the page.
+- `recipes/{lunch,snack,dinner}/name.md`: one recipe per file, same layout every time:
+  `# Title`, then `<!-- match: regex | also: snack -->` (the regex links the recipe to
+  week-plan text on the Today page; `also` lists it under another category), then a bold
+  macros line `**~450 cal · 42g protein · 11g fiber · 1g sat fat**`, a line with servings
+  and prep time, then `## Ingredients`, `## Steps`, and optional `## Swaps` / `## Notes`.
 
 ## Weekly rhythm
 - Thursday: weigh-in (morning, before coffee/food) and eating-out night.

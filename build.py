@@ -95,13 +95,12 @@ def build():
         all_days += days
         week_html.append({'file': w.stem, 'title': title, 'days': days, 'rest': md(rest)})
     groceries = latest('groceries')
-    recipes = sorted(p for p in (ROOT / 'recipes').glob('*.md') if p.name != 'README.md')
+    recipes = load_recipes()
 
     data = {
         'days': all_days,
         'session': md(section(workout, 'The session')),
-        'weekMeals': {w['file']: md(section(w_path.read_text(), 'Meals'))
-                      for w, w_path in zip(week_html, weeks)},
+        'recipes': [{k: r[k] for k in ('id', 'title', 'macros', 'match', 'cats')} for r in recipes],
         'built': datetime.now().strftime('%a %b %-d, %-I:%M %p'),
     }
 
@@ -120,8 +119,7 @@ def build():
         'workout': md(workout) + md((ROOT / 'workouts/baseball-warmup.md').read_text()),
         'groceries': md(groceries.read_text()) + '<button id="clear-g">Uncheck all</button>' if groceries else '<p>No list yet.</p>',
         'plan': md(plan),
-        'recipes': ''.join(f'<details><summary>{html.escape(r.stem.replace("-", " ").title())}</summary>{md(r.read_text())}</details>'
-                           for r in recipes)
+        'recipes': recipes_tab(recipes)
                    + '<h2>Food</h2>' + ''.join(f'<details><summary>{n}</summary>{md((ROOT / "food" / f).read_text())}</details>'
                                                for n, f in [('Preferences', 'preferences.md'), ('Restaurants', 'restaurants.md')]),
     }
@@ -138,6 +136,45 @@ def build():
         'name': 'Health Plan', 'short_name': 'Health', 'start_url': './', 'display': 'standalone',
         'background_color': '#0f172a', 'theme_color': '#0f172a'}))
     print(f'built index.html: {len(all_days)} days from {", ".join(w.name for w in weeks)}')
+
+
+CATS = [('lunch', 'Meal 1 (lunch)'), ('snack', 'Snacks'), ('dinner', 'Dinners')]
+
+
+def load_recipes():
+    """recipes/<category>/<name>.md -> dicts. Line 2 may hold <!-- match: regex | also: cat -->."""
+    out = []
+    for cat, _ in CATS:
+        for p in sorted((ROOT / 'recipes' / cat).glob('*.md')):
+            text = p.read_text()
+            title = re.search(r'(?m)^# (.+)$', text).group(1).strip()
+            meta = re.search(r'<!--\s*(.*?)\s*-->', text)
+            opts = dict(kv.split(':', 1) for kv in (meta.group(1).split(' | ') if meta else []) if ':' in kv)
+            macros = re.search(r'(?m)^\*\*(.+?)\*\*\s*$', text)
+            info = re.search(r'(?m)^\*\*.+?\*\*\s*\n(.+)$', text)
+            body = re.sub(r'(?m)^# .+$|<!--.*?-->|^\*\*.+?\*\*\s*$', '', text, count=0)
+            body = body.replace(info.group(1), '', 1) if info else body
+            cats = [cat] + [c.strip() for c in opts.get('also', '').split(',') if c.strip()]
+            out.append({'id': p.stem, 'title': title, 'macros': macros.group(1) if macros else '',
+                        'info': info.group(1).strip() if info else '', 'match': opts.get('match', '').strip(),
+                        'cats': cats, 'html': md(body)})
+    return out
+
+
+def recipes_tab(recipes):
+    jump = ''
+    groups = ''
+    for cat, label in CATS:
+        items = [r for r in recipes if cat in r['cats']]
+        jump += (f'<div class="jump"><b>{label}</b>'
+                 + ''.join(f'<a href="#" data-r="{r["id"]}">{html.escape(r["title"])}</a>' for r in items) + '</div>')
+        groups += f'<h2 id="cat-{cat}">{label}</h2>'
+        for r in items:
+            rid = r['id'] if r['cats'][0] == cat else f"{r['id']}--{cat}"
+            groups += (f'<details class="recipe" id="r-{rid}"><summary>{html.escape(r["title"])}'
+                       f'<span class="macros">{html.escape(r["macros"])}</span>'
+                       f'<span class="mute">{html.escape(r["info"])}</span></summary>{r["html"]}</details>')
+    return f'<h1>Recipes</h1><div class="jumps">{jump}</div>{groups}'
 
 
 TEMPLATE = r'''<!doctype html>
@@ -188,6 +225,20 @@ summary{font-weight:600;cursor:pointer}
 .daynav button,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px}
 .progress{height:6px;background:#334155;border-radius:3px;overflow:hidden;margin:4px 0 6px}
 .progress div{height:100%;background:var(--ok);width:0}
+.jumps{display:grid;gap:10px;margin:10px 0 4px}
+.jump{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jump b{width:100%;font-size:14px;color:var(--mute)}
+.jump a{background:#334155;color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 11px;font-size:14px}
+details.recipe summary{display:flex;flex-direction:column;gap:2px;list-style:none}
+details.recipe summary::-webkit-details-marker{display:none}
+details.recipe h2{font-size:15px;color:var(--ink);margin:14px 0 4px}
+details.recipe[open]{outline:2px solid var(--acc)}
+.macros{display:block;color:var(--ok);font-size:13px;font-weight:500}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{background:var(--card);border-radius:12px;margin:8px 0;padding:10px 12px;display:flex;gap:12px}
+.rlist .t{color:var(--mute);font-size:13px;min-width:62px;padding-top:2px}
+.rlist .w{flex:1} .rlist .w > a:not(.other){font-weight:600;text-decoration:none}
+.rlist .other{display:block;font-size:13px;margin-top:4px}
 </style></head>
 <body>
 {{PANES}}
@@ -244,8 +295,19 @@ function renderToday(){
     });
     h += '</ul>';
     if (day.strength) h += `<details open><summary>Today's session</summary>${D.session}</details>`;
-    const meals = Object.values(D.weekMeals).join('');
-    if (meals) h += `<details><summary>Meal recipes this week</summary>${meals}</details>`;
+    const strip = s => s.replace(/<[^>]+>/g, '');
+    const find = text => D.recipes.filter(r => r.match && new RegExp(r.match, 'i').test(strip(text)));
+    const slots = day.fast ? [['Dinner', day.dinner, 'dinner'], ['Snack', day.snack, 'snack']]
+                           : [['Meal 1', day.meal1, 'lunch'], ['Dinner', day.dinner, 'dinner'], ['Snack', day.snack, 'snack']];
+    h += '<h2>Recipes for today</h2><ul class="rlist">';
+    slots.forEach(([slot, text, cat]) => {
+      const hits = find(text);
+      h += `<li><span class="t">${slot}</span><span class="w">` +
+           (hits.length ? hits.map(r => `<a href="#" data-r="${r.id}">${r.title}</a><span class="macros">${r.macros}</span>`).join('')
+                        : `<span class="mute">${strip(text)} - no recipe</span>`) +
+           ` <a href="#" class="other" data-cat="${cat}">Other ${cat === 'lunch' ? 'lunch' : cat} recipes &rsaquo;</a></span></li>`;
+    });
+    h += '</ul>';
   }
   h += `<p class="mute">Updated ${D.built}</p>`;
   $('#today').innerHTML = h;
@@ -275,7 +337,20 @@ wire($('#tab-groceries'));
 const clr = $('#clear-g');
 if (clr) clr.onclick = () => { document.querySelectorAll('#tab-groceries input').forEach(cb => { cb.checked = false; localStorage.setItem('hp:'+cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); }); };
 renderToday();
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-r],[data-cat]'); if (!a) return;
+  e.preventDefault();
+  show('recipes');
+  if (a.dataset.r) {
+    document.querySelectorAll('#tab-recipes details.recipe').forEach(d => d.open = false);
+    const el = document.getElementById('r-' + a.dataset.r);
+    if (el) { el.open = true; el.scrollIntoView({block: 'start'}); window.scrollBy(0, -8); }
+  } else {
+    const el = document.getElementById('cat-' + a.dataset.cat); if (el) el.scrollIntoView({block: 'start'});
+  }
+});
 show((location.hash.match(/tab=(\w+)/) || [])[1] || 'today');
+{ const m = location.hash.match(/r=([\w-]+)/); if (m) { const a = document.createElement('a'); a.dataset.r = m[1]; document.body.appendChild(a); a.click(); a.remove(); } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && offset === 0) renderToday(); });
 </script>
 </body></html>
