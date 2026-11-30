@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Health">
+<meta name="theme-color" content="#0f172a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Health Plan</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mute:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;
+     padding:0 0 calc(70px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#020617;border-top:1px solid #334155;
+    padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mute);font-size:12px;padding:12px 2px}
+nav button.on{color:var(--acc);font-weight:600}
+.pane{display:none;padding:14px 14px 20px;max-width:720px;margin:0 auto}
+.pane.on{display:block}
+h1{font-size:22px;margin:6px 0 2px} h2{font-size:18px;margin:22px 0 8px;color:var(--acc)} h3{font-size:16px;margin:14px 0 6px}
+a{color:var(--acc)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{border-bottom:1px solid #334155;padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tag{background:#334155;border-radius:999px;padding:3px 10px;font-size:13px}
+.tag.fast{background:var(--warn);color:#000}.tag.weigh{background:var(--acc);color:#000}
+.items{list-style:none;padding:0;margin:0}
+.items li{background:var(--card);border-radius:12px;margin:8px 0;padding:12px}
+.items label{display:flex;gap:12px;align-items:flex-start}
+.items .t{color:var(--mute);font-size:13px;min-width:62px}
+.items .w{flex:1}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ok);margin:1px 0 0}
+li.done .w{opacity:.5;text-decoration:line-through}
+li.task{list-style:none;margin-left:-22px;padding:4px 0} li.task label{display:flex;gap:10px}
+details{background:var(--card);border-radius:12px;margin:8px 0;padding:10px 12px}
+summary{font-weight:600;cursor:pointer}
+.day{background:var(--card);border-radius:12px;padding:4px 12px 8px;margin:10px 0}
+.day.today{outline:2px solid var(--acc)}
+.day p{margin:6px 0}
+.mute{color:var(--mute);font-size:13px}
+.daynav{display:flex;justify-content:space-between;align-items:center}
+.daynav button,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px}
+.progress{height:6px;background:#334155;border-radius:3px;overflow:hidden;margin:4px 0 6px}
+.progress div{height:100%;background:var(--ok);width:0}
+</style></head>
+<body>
+<main id="tab-today" class="pane"><div id="today"></div></main><main id="tab-week" class="pane"><section><h2>Week of 2026-11-30 (Mon) -&gt; 12-06 (Sun) - restart</h2><div class="day" data-date="2026-11-30"><h3>Mon 11/30</h3><p><b>Meal 1:</b> Tuna + black bean bowl</p><p><b>Dinner:</b> Wife: breakfast burrito (1)</p><p><b>Snack:</b> Yogurt protein bowl</p><p><b>Move:</b> <strong>Walk 20-30 min</strong> (first in 5 weeks)</p></div><div class="day" data-date="2026-12-01"><h3>Tue 12/1</h3><p><b>Meal 1:</b> <strong>FAST</strong> - water + black coffee</p><p><b>Dinner:</b> Wife: breakfast burrito (1) - breaks the fast</p><p><b>Snack:</b> Protein shake if hungry</p><p><b>Move:</b> Walk 20-30 min, easy</p></div><div class="day" data-date="2026-12-02"><h3>Wed 12/2</h3><p><b>Meal 1:</b> Overnight oats (make Tue night)</p><p><b>Dinner:</b> Wife: fish tacos (likely) or chili</p><p><b>Snack:</b> Yogurt + berries</p><p><b>Move:</b> Groceries AM. Walk + <strong>light strength</strong> (warm-up + 1 round)</p></div><div class="day" data-date="2026-12-03"><h3>Thu 12/3</h3><p><b>Meal 1:</b> Rotisserie chicken + black bean wrap</p><p><b>Dinner:</b> <strong>Eating out</strong></p><p><b>Snack:</b> Skip</p><p><b>Move:</b> <strong>Weigh-in.</strong> Walk + mobility</p></div><div class="day" data-date="2026-12-04"><h3>Fri 12/4</h3><p><b>Meal 1:</b> Chicken + black bean bowl</p><p><b>Dinner:</b> <strong>Date night</strong> (usual)</p><p><b>Snack:</b> Skip</p><p><b>Move:</b> Walk + <strong>light strength</strong> (1 round)</p></div><div class="day" data-date="2026-12-05"><h3>Sat 12/5</h3><p><b>Meal 1:</b> Chicken + black bean wrap</p><p><b>Dinner:</b> Chili? / date night if moved</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Walk</p></div><div class="day" data-date="2026-12-06"><h3>Sun 12/6</h3><p><b>Meal 1:</b> Overnight oats</p><p><b>Dinner:</b> TBD</p><p><b>Snack:</b> Protein shake</p><p><b>Move:</b> Rest or easy walk</p></div><p>Rules and targets: <code>plan.md</code>. Eating window <strong>12:00-7:00 PM</strong>.
+Groceries <strong>Wednesday morning</strong> (list: <code>groceries/2026-12-02.md</code>).</p>
+<h2>Meals using what's on hand (Mon-Wed)</h2>
+<p><strong>Tuna + black bean bowl</strong> - <strong>~600 cal</strong> (James's labels: 2 cans tuna + 1 full can black beans) · ~75g protein · ~20g fiber · ~1g sat fat
+- 2 cans tuna (drained) + 1 can black beans (rinsed, warm in microwave)
+- Season: salt, pepper, garlic powder, hot sauce, lemon or a little olive oil if you have it
+- Earlier estimate of ~460 assumed 1 cup of beans (a can is ~1.5 cups) and the low end for tuna. Use the label numbers.</p>
+<p><strong>Yogurt protein bowl</strong> - ~400 cal · 45g protein · 8g fiber · ~1g sat fat
+- 1 cup nonfat Greek yogurt + 1 scoop protein powder stirred in + 1 cup berries + 1/2 cup dry oats</p>
+<p><strong>Overnight oats</strong> (make the night before) - ~450 cal · 40g protein · 9g fiber · ~1g sat fat
+- 1/2 cup oats + 1 scoop protein powder + 1/2 cup Greek yogurt + 1/2 cup water or milk + berries
+- Add 1 tbsp chia once you have it (+5g fiber)</p>
+<p><strong>Protein shake</strong> - ~200 cal · 28g protein
+- 1 scoop powder + berries + water/milk, blended</p>
+<h2>Breakfast burritos (wife's)</h2>
+<p>Eggs + potatoes + cheese in a flour tortilla is roughly <strong>550-650 cal, ~25g protein,
+~10-12g sat fat</strong> each. Most of the sat fat is the cheese and yolks.
+- <strong>Have one</strong>, not two. One fits the 13g sat fat limit because Meal 1 and the snack are clean.
+- Add salsa or hot sauce. Ask for light cheese on yours if she's open to it.
+- Still hungry: Greek yogurt + berries, not a second burrito.</p>
+<h2>Thursday eating out</h2>
+<ul>
+<li>Meal 1 stays clean (chicken wrap), so dinner has room: ~800-1,000 cal and ~8-10g sat fat.</li>
+<li>Order: grilled chicken or fish, a bowl or sandwich, beans/rice/vegetables on the side.</li>
+<li>Avoid: fried items, burgers with cheese, creamy sauces, loaded fries.</li>
+<li>Drinks: light beer or a spirit with a zero-cal mixer, 2 max.</li>
+</ul>
+<h2>Planned totals</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th style="text-align: right;">Calories</th>
+<th style="text-align: right;">Protein</th>
+<th style="text-align: right;">Fiber</th>
+<th style="text-align: right;">Sat fat</th>
+<th>Meals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon 11/30</td>
+<td style="text-align: right;">~1,600</td>
+<td style="text-align: right;">~145g</td>
+<td style="text-align: right;">~31g (+6 Metamucil)</td>
+<td style="text-align: right;">~12g</td>
+<td>Tuna bowl (600, label) + 1 burrito + yogurt bowl</td>
+</tr>
+</tbody>
+</table></div>
+<p>Actual totals and the Thursday weigh-in go in <code>Health Tracker.xlsx</code> on OneDrive.</p></section></main><main id="tab-workout" class="pane"><h1>Workout Plan - Off-Season Restart (from 2026-11-30)</h1>
+<p>Home, ~10 AM during meetings (low noise). Dumbbells 5-25 lb + resistance band.
+Pitcher / CF, plus tennis when available. Trouble spots: <strong>back, knees, throwing shoulder,
+hamstrings</strong>. Currently coming back from 5 weeks off, back tightness, and a foot cut.</p>
+<p><strong>Priorities:</strong> 1) stay healthy, 2) get strong, lean, and mobile, 3) build toward
+pitching velocity for April.</p>
+<h2>Rules</h2>
+<ol>
+<li><strong>Warm up every session</strong> (4 min below). No exceptions with the back and shoulder.</li>
+<li><strong>Start lighter than you think.</strong> Leave 2-3 reps in the tank for the first 2 weeks.</li>
+<li><strong>Pain check:</strong> mild discomfort (3/10 or less) that's back to normal by the next morning is OK.
+   Sharp pain, pain that builds during the set, or worse the next morning means back off
+   or swap the exercise.</li>
+<li><strong>Back pain down a leg, numbness, or weakness</strong> - stop and see a doctor.</li>
+<li><strong>Sports are the wildcard.</strong> Tennis day = warm-up only, no strength session.</li>
+<li><strong>Fast day (Tuesday) = walk only.</strong></li>
+</ol>
+<h2>Weekly layout</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon</td>
+<td><strong>Strength</strong> + walk</td>
+</tr>
+<tr>
+<td>Tue</td>
+<td>Walk only (fast day)</td>
+</tr>
+<tr>
+<td>Wed</td>
+<td><strong>Strength</strong> + walk</td>
+</tr>
+<tr>
+<td>Thu</td>
+<td>Walk + mobility (weigh-in morning)</td>
+</tr>
+<tr>
+<td>Fri</td>
+<td><strong>Strength</strong> + walk (date night later)</td>
+</tr>
+<tr>
+<td>Sat</td>
+<td>Walk, or tennis</td>
+</tr>
+<tr>
+<td>Sun</td>
+<td>Rest or easy walk</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ramp-up</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Walk (daily)</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 (11/30)</strong></td>
+<td>20-30 min, easy pace</td>
+<td>2 light sessions (Wed, Fri): warm-up + <strong>1 round</strong>, bodyweight or 10s</td>
+</tr>
+<tr>
+<td><strong>2 (12/7)</strong></td>
+<td>30-40 min</td>
+<td>3 sessions, <strong>2 rounds</strong>, 10s-15s</td>
+</tr>
+<tr>
+<td><strong>3 (12/14)</strong></td>
+<td>40-50 min</td>
+<td>3 sessions, 2 rounds, add weight where all reps felt easy</td>
+</tr>
+<tr>
+<td><strong>4+</strong></td>
+<td>45-60 min</td>
+<td>3 sessions, 2-3 rounds. Add the back exercises below once cleared.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Holidays: if a week gets broken up, repeat it rather than jumping ahead.</p>
+<p>Foot: walk only if the cut is closed or covered and not sore. Good socks, check it after
+each walk. If it's sore, cut the walk short. Urea cream on the heels at night.</p>
+<h2>The session (~20-25 min)</h2>
+<h3>Warm-up - 4 min, every time</h3>
+<ul>
+<li>March in place - 1 min</li>
+<li>Cat-cow - 8 slow reps (loosens the back)</li>
+<li>Glute bridge - 10</li>
+<li>Band pull-aparts - 15</li>
+<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher</strong>)</li>
+</ul>
+<h3>Circuit (1 round in week 1, then 2-3)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Reps</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Goblet squat to a chair</td>
+<td>10</td>
+<td>Chair limits depth, easy on knees and back</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Glute bridge (dumbbell on hips from week 2)</td>
+<td>12</td>
+<td>Stands in for the deadlift while the back heals</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dumbbell floor press</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>One-arm row, hand on a chair</td>
+<td>10 each</td>
+<td>Flat back</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Bird-dog, 3-sec hold</td>
+<td>6 each side</td>
+<td>Back stability</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Dead bug</td>
+<td>8 each side</td>
+<td>Lower back pressed into the floor</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Side plank (knees down to start)</td>
+<td>20 sec each</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cooldown - 2 min</h3>
+<ul>
+<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.</li>
+</ul>
+<h2>When the back is clear (a full week with no pain)</h2>
+<p>Add one at a time, a week apart:
+1. <strong>Dumbbell Romanian deadlift</strong>, light (10s) - 10 reps. Hinge at the hips, flat back.
+2. <strong>Band woodchopper</strong> - 10 each side. Rotation for the swing and delivery.
+3. <strong>Reverse lunge</strong> - 8 each leg (replaces one goblet squat set).
+Hamstrings: no explosive hamstring work. Band hamstring curls are fine once the RDL feels good.</p>
+<h2>Mobility day (Thursday, ~10 min)</h2>
+<ul>
+<li>Cat-cow, child's pose, 90/90 hip switches, figure-4 stretch, hamstring stretch (gentle),
+  sleeper stretch, band external rotations.</li>
+</ul>
+<h2>Season calendar</h2>
+<ul>
+<li><strong>Dec-Feb:</strong> build strength and the walking base (this plan).</li>
+<li><strong>Jan:</strong> add arm care and an easy throwing ramp (PlyoCare balls, J-bands).</li>
+<li><strong>Mar:</strong> shift to sharpening: lighter strength, more throwing and speed work.</li>
+<li><strong>Apr-Oct (in season):</strong> maintenance + arm care. No heavy shoulder/arm work the day before pitching.</li>
+</ul>
+<h2>Later (once walking 45+ min comfortably)</h2>
+<ul>
+<li>One interval walk a week: 4 x 4 min brisk/uphill, 3 min easy between.</li>
+</ul>
+<h2>Gear to consider (later)</h2>
+<ul>
+<li>PlyoCare balls, J-bands or a shoulder tube, a medicine ball for rotational throws.</li>
+</ul>
+<p><em>General fitness guidance, not medical advice. Recurring back pain or any throwing-arm
+pain is worth seeing a PT or doctor.</em></p><h1>Baseball Warm-Up Routine</h1>
+<p>~15 minutes before throwing. Focus: hamstring protection, shoulder prep, full-body activation.</p>
+<h2>1. Walk &amp; Light Jog (3 min)</h2>
+<ul>
+<li>1 min brisk walk</li>
+<li>2 min easy jog (outfield line and back)</li>
+</ul>
+<h2>2. Dynamic Stretches (5 min)</h2>
+<p>Do each for ~30 feet down and back:
+- <strong>Leg swings</strong> (front-to-back, 10 each leg) — loosens hamstrings without static stretching
+- <strong>Walking knee hugs</strong> — hip flexors and glutes
+- <strong>Walking quad pulls</strong> — quads and balance
+- <strong>Lateral lunges</strong> — groin and inner thigh
+- <strong>A-skips</strong> — light, easy, wakes up the legs
+- <strong>Inchworms</strong> — hamstrings, core, shoulders all in one</p>
+<h2>3. Arm &amp; Shoulder (3 min)</h2>
+<ul>
+<li>Arm circles (small → big, 10 each direction)</li>
+<li>Band pull-aparts (if you bring your band, 15 reps)</li>
+<li>Cross-body arm stretches (10 sec each side)</li>
+<li>Wrist circles</li>
+</ul>
+<h2>4. Throwing Progression (4 min)</h2>
+<ul>
+<li>Start at 30 ft, easy lobs</li>
+<li>Move back to 60 ft</li>
+<li>Move back to 90 ft</li>
+<li>3-4 throws at game speed</li>
+</ul>
+<h2>Key Notes</h2>
+<ul>
+<li><strong>No static hamstring stretches before the game</strong> — save those for after. Dynamic movement is better pre-game.</li>
+<li>Keep everything controlled, nothing explosive until you've thrown</li>
+<li>If hamstring feels tight during warm-up, add extra leg swings and take the jog slower</li>
+<li>Stretch hamstrings AFTER the game (hold 30 sec each side)</li>
+</ul></main><main id="tab-groceries" class="pane"><h1>Grocery List - Wednesday 12/2</h1>
+<p>Covers Meal 1 and snacks through about Tue 12/8. Check off what's already in the house.</p>
+<h2>Protein</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="g:Rotisserie chicken x2 (shred one Wednesday; second for the weekend)"> <span>Rotisserie chicken x2 (shred one Wednesday; second for the weekend)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Canned tuna in water (restock, 4-6 cans)"> <span>Canned tuna in water (restock, 4-6 cans)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Nonfat Greek yogurt, large tubs x2"> <span>Nonfat Greek yogurt, large tubs x2</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Liquid egg whites (for lighter burritos/scrambles)"> <span>Liquid egg whites (for lighter burritos/scrambles)</span></label></li>
+</ul>
+<h2>Fiber / carbs</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="g:Carb Balance (or high-fiber) tortillas"> <span>Carb Balance (or high-fiber) tortillas</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Black beans, canned x4"> <span>Black beans, canned x4</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Cannellini (white) beans, canned x2 (tuna white bean salad)"> <span>Cannellini (white) beans, canned x2 (tuna white bean salad)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Microwave brown rice or quinoa packs"> <span>Microwave brown rice or quinoa packs</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Chia seeds"> <span>Chia seeds</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Oats (if running low)"> <span>Oats (if running low)</span></label></li>
+</ul>
+<h2>Fruit / vegetables</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="g:Frozen berries (big bag - shakes and oats)"> <span>Frozen berries (big bag - shakes and oats)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Apples"> <span>Apples</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Bell peppers"> <span>Bell peppers</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Lemons"> <span>Lemons</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Salsa (jar)"> <span>Salsa (jar)</span></label></li>
+</ul>
+<h2>Snacks / other</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="g:Almond butter"> <span>Almond butter</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Walnuts or almonds"> <span>Walnuts or almonds</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Unsweetened almond milk"> <span>Unsweetened almond milk</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Hummus"> <span>Hummus</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Metamucil / fish oil (if out)"> <span>Metamucil / fish oil (if out)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Urea foot cream (for the cracked heel)"> <span>Urea foot cream (for the cracked heel)</span></label></li>
+</ul>
+<h2>For her chili / fish tacos (if she's open to it)</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="g:93%+ lean ground beef or ground turkey (chili)"> <span>93%+ lean ground beef or ground turkey (chili)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Extra can of beans for the chili"> <span>Extra can of beans for the chili</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:White fish (cod or tilapia) to bake, not fried"> <span>White fish (cod or tilapia) to bake, not fried</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:Shredded cabbage / slaw mix, corn tortillas"> <span>Shredded cabbage / slaw mix, corn tortillas</span></label></li>
+</ul><button id="clear-g">Uncheck all</button></main><main id="tab-plan" class="pane"><h1>Current Plan (restart, Nov 30 2026)</h1>
+<p>This file is the source of truth for how each day runs.</p>
+<p>Personal numbers (weigh-ins, BP, labs, daily food totals, injury notes) are <strong>not in
+this repo</strong>. They live in <code>Health Tracker.xlsx</code> in the Personal/Health folder on OneDrive.</p>
+<h2>Goal</h2>
+<ul>
+<li>Lose 1-1.5 lb/week through the holidays, ahead of the February labs.</li>
+<li>Lower LDL: weight loss + sat fat under 13g + fiber 30g+ are the levers.</li>
+<li>Get the back, shoulder, and legs ready for the April baseball season.</li>
+</ul>
+<h2>Daily schedule</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7:00-7:30</td>
+<td>Wake, water. BP reading before coffee.</td>
+</tr>
+<tr>
+<td>8:30-9:00</td>
+<td>Coffee. Last caffeine by ~3:30 PM (bed 11:30-12).</td>
+</tr>
+<tr>
+<td>Late morning</td>
+<td>Walk (~1 hr) and workout on strength days</td>
+</tr>
+<tr>
+<td><strong>12:00</strong></td>
+<td><strong>Meal 1</strong> - the controlled meal: high protein, high fiber, ~0 sat fat</td>
+</tr>
+<tr>
+<td>3:30-5:00</td>
+<td>Dinner (wife's meal or a planned one)</td>
+</tr>
+<tr>
+<td><strong>By 7:00</strong></td>
+<td>Optional snack, then the window closes</td>
+</tr>
+<tr>
+<td>Bedtime</td>
+<td>Metamucil</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Eating window: 12:00-7:00 PM</h2>
+<ul>
+<li>Before noon: water, black coffee, plain tea, sparkling water.</li>
+<li>Creamer: a tablespoon of sugar-free creamer on normal days is fine. Check the label -
+  "0 calories" can mean up to 4 cal per serving, and many are 10-30 cal per tablespoon
+  with palm or coconut oil (sat fat). <strong>Black coffee on fast days.</strong></li>
+</ul>
+<h2>Weekly fast (~22-24 hrs) - usually Tuesday</h2>
+<ul>
+<li>Last food by 7 PM, skip the next day's Meal 1, break the fast at dinner (~4:30-5).</li>
+<li>Tuesday is the default. Move it if needed, to a day the wife is cooking.</li>
+<li>Not the day after a hard workout, and not on a game day (in season).</li>
+<li>If dinner is heavy, start with a few bites of something light first.</li>
+<li>Dizzy, shaky, or palpitations -&gt; eat.</li>
+</ul>
+<h2>Targets (eating days)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Target</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calories</td>
+<td>1,600-1,900</td>
+<td>~800-1,000/day under burn. 1,200-1,500 was too low to stick with.</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>140g+</td>
+<td>Keep muscle while losing</td>
+</tr>
+<tr>
+<td>Fiber</td>
+<td>30g+ (plus Metamucil)</td>
+<td>Lowers LDL, keeps you full</td>
+</tr>
+<tr>
+<td>Sat fat</td>
+<td>under 13g</td>
+<td>Main diet driver of LDL</td>
+</tr>
+<tr>
+<td>Sodium</td>
+<td>under 2,300mg</td>
+<td>BP</td>
+</tr>
+<tr>
+<td>Fast day: water + black coffee until dinner, then a normal dinner.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>How a day hits the targets</h2>
+<ul>
+<li><strong>Meal 1 (~500-600 cal, 45g+ protein, 12g+ fiber, ~2g sat fat)</strong> - from the rotation below.</li>
+<li><strong>Dinner</strong> - wife's meal. Meal 1 and the snack are clean, so dinner has room.</li>
+<li><strong>Snack (~250 cal, 25g+ protein)</strong> - protein shake default.
+If Meal 1 and the snack are from the lists, protein and fiber are mostly covered before dinner.</li>
+</ul>
+<h3>Meal 1 rotation (no cooking at noon)</h3>
+<p>Numbers are estimates from typical nutrition values, not your exact brands. When a label
+is checked, it wins: update the number here.
+| Meal | Cal | Protein | Fiber | Sat fat |
+|---|--:|--:|--:|--:|
+| Chicken + black bean wrap (rotisserie chicken, Carb Balance tortilla, salsa) | ~500 | 48g | 14g | ~2.5g |
+| Overnight oats (oats, chia, protein powder, berries) | ~450 | 30g | 14g | ~2g |
+| Tuna white bean salad (2 cans tuna, cannellini, lemon, olive oil) | ~350 | 42g | 7g | ~2g |
+| Chicken + black bean bowl (microwave rice, salsa) | ~480 | 45g | 11g | ~3g |
+| Greek yogurt bowl (nonfat yogurt, berries, walnuts, chia) | ~350 | 28g | 8g | ~2g |</p>
+<h3>Snacks (by 7 PM)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Snack</th>
+<th style="text-align: right;">Cal</th>
+<th style="text-align: right;">Protein</th>
+<th style="text-align: right;">Sat fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protein shake (powder, frozen berries, almond milk, chia)</td>
+<td style="text-align: right;">~250</td>
+<td style="text-align: right;">28g</td>
+<td style="text-align: right;">~1g</td>
+</tr>
+<tr>
+<td>Nonfat Greek yogurt + berries</td>
+<td style="text-align: right;">~150</td>
+<td style="text-align: right;">15g</td>
+<td style="text-align: right;">0g</td>
+</tr>
+<tr>
+<td>Apple + 1 tbsp almond butter</td>
+<td style="text-align: right;">~200</td>
+<td style="text-align: right;">4g</td>
+<td style="text-align: right;">~1g</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Wife's meals - how to keep them in budget</h3>
+<ul>
+<li><strong>Fish tacos:</strong> grilled/baked fish over fried; corn or Carb Balance tortillas, cabbage, salsa.
+  Go light on cheese and sour cream/crema.</li>
+<li><strong>Chili:</strong> ask for 93%+ lean beef or turkey and extra beans. Skip the cheese or use a pinch.
+  Watch the sodium on canned chili beans.</li>
+</ul>
+<h2>Movement</h2>
+<p>Full program: <strong><code>workouts/plan.md</code></strong> (Mon/Wed/Fri strength, daily walks, 4-week ramp-up,
+back-friendly until the back is pain-free for a week).
+- Walk only if the foot is closed or covered and not sore. Watch for redness, warmth,
+  swelling, or drainage. Urea cream on the heels at night, with socks.
+- See a doctor if the back pain goes down a leg, or comes with numbness or weakness.</p>
+<h2>Tracking</h2>
+<ul>
+<li><strong>Weigh-in:</strong> weekly, <strong>Thursday</strong> morning after the bathroom, before coffee or food.
+  Log it in the Weigh-ins tab of <code>Health Tracker.xlsx</code> (Excel app on the phone works).</li>
+<li><strong>Logging food:</strong> Cronometer on the phone (tracks fiber and sat fat). Share the daily
+  totals, and they go in the Food Log tab. The week file gets adjusted from there.</li>
+<li><strong>Phone page:</strong> the plan, this week, workouts, recipes, and groceries, built from this repo.</li>
+<li><strong>Phone alarms:</strong> 11:45 "Meal 1", 6:30 "Window closes at 7".</li>
+<li><strong>Thursday:</strong> eating-out night. Meal 1 stays clean so dinner has room.</li>
+<li><strong>Groceries:</strong> Wednesday morning. Build the list Tuesday night and ask the wife's meals for the coming days.</li>
+<li><strong>Date night:</strong> usually Friday, sometimes Saturday. Meal 1 stays clean that day.</li>
+</ul></main><main id="tab-recipes" class="pane"><details><summary>Air Fryer Chicken Thighs</summary><h1>Air Fryer Chicken Tenderloins + Rice + Broccoli</h1>
+<p><strong>Calories:</strong> ~600 per serving | <strong>Protein:</strong> ~45g | <strong>Servings:</strong> 2</p>
+<h2>Ingredients</h2>
+<ul>
+<li>1 lb frozen chicken tenderloins</li>
+<li>1 cup white rice (dry)</li>
+<li>Broccoli (fresh or frozen, ~2 cups)</li>
+<li>Seasoning: salt, pepper, garlic powder, paprika</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Season tenderloins (can cook from frozen, add 2-3 min)</li>
+<li>Air fryer at 400°F for 12-15 min (flip halfway)</li>
+<li>Cook rice</li>
+<li>Steam or air fry broccoli last 5 min</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Check chicken hits 165°F internal</li>
+<li>Thinner than thighs so they cook faster</li>
+<li>Can swap broccoli for any veggie you have</li>
+<li>Leftovers reheat well next day</li>
+</ul></details><details><summary>Chicken Burrito Bowl</summary><h1>Chicken Burrito Bowl</h1>
+<p><strong>Calories:</strong> ~600 per serving | <strong>Protein:</strong> ~45g | <strong>Servings:</strong> 2</p>
+<h2>Ingredients</h2>
+<ul>
+<li>2 cans chicken (drained)</li>
+<li>1 can black beans (drained/rinsed)</li>
+<li>1 can rotel</li>
+<li>1 cup white rice (dry, makes ~2 cups cooked)</li>
+<li>Cheese (to top)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Cook rice</li>
+<li>Heat canned chicken, black beans, and rotel together in a pan</li>
+<li>Serve over rice, top with cheese</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Can add sour cream (~60 cal) or hot sauce</li>
+<li>Keeps well in fridge for 2-3 days</li>
+<li>Good game day meal — filling and fast</li>
+</ul></details><details><summary>Egg Scramble</summary><h1>Egg Scramble</h1>
+<p><strong>Calories:</strong> ~550 per serving | <strong>Protein:</strong> ~35g | <strong>Servings:</strong> 1</p>
+<h2>Ingredients</h2>
+<ul>
+<li>4 eggs</li>
+<li>Handful of frozen veggies (spinach, bell peppers, onions — whatever's around)</li>
+<li>Cheese (~1/4 cup shredded)</li>
+<li>1 tortilla</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Heat pan, cook frozen veggies until warm</li>
+<li>Scramble eggs into the pan</li>
+<li>Top with cheese, wrap in tortilla or eat on the side</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>5 minutes start to finish</li>
+<li>Add hot sauce, salsa, or rotel for flavor</li>
+<li>Good for light days (Thursday) or quick second meals</li>
+</ul></details><details><summary>Overnight Oats</summary><h1>Overnight Oats</h1>
+<p><strong>Base (all versions):</strong> 1/2 cup oats + 1/2 cup 2% milk + ~20-25g protein powder (check your label — may be 1 or 2 scoops) + 1 tbsp chia seeds + dash cinnamon. Mix in jar, refrigerate overnight. <strong>Add fruit fresh in the morning — don't mix it in overnight (gets mushy). Exception: frozen fruit can go in overnight (thaws nicely).</strong></p>
+<hr />
+<h2>PB Honey</h2>
+<p><strong>Calories:</strong> ~550 | <strong>Protein:</strong> ~38g</p>
+<ul>
+<li>Base</li>
+<li>1 tbsp peanut butter</li>
+<li>1 tbsp honey</li>
+</ul>
+<p>Simple and filling. Best non-sport day option.</p>
+<hr />
+<h2>Berry Yogurt</h2>
+<p><strong>Calories:</strong> ~500 | <strong>Protein:</strong> ~40g</p>
+<ul>
+<li>Base</li>
+<li>1/4 cup Greek yogurt</li>
+<li>1/2 cup berries (blueberries/strawberries)</li>
+<li>1 tsp honey</li>
+</ul>
+<p>Lighter, good for game days. Yogurt makes it creamy.</p>
+<hr />
+<h2>PB Banana</h2>
+<p><strong>Calories:</strong> ~580 | <strong>Protein:</strong> ~38g</p>
+<ul>
+<li>Base</li>
+<li>1 tbsp peanut butter</li>
+<li>1/2 banana (sliced, add morning of)</li>
+<li>1 tsp honey</li>
+</ul>
+<hr />
+<h2>The Kitchen Sink (max calories day)</h2>
+<p><strong>Calories:</strong> ~650 | <strong>Protein:</strong> ~42g</p>
+<ul>
+<li>Base</li>
+<li>1 tbsp peanut butter</li>
+<li>1/4 cup Greek yogurt</li>
+<li>1/2 cup berries</li>
+<li>1 tbsp honey</li>
+<li>Pecans (small handful, ~70 cal)</li>
+</ul>
+<p>For heavy activity days when you need the fuel.</p>
+<hr />
+<h2>Game Day Version</h2>
+<p><strong>Calories:</strong> ~430 | <strong>Protein:</strong> ~36g</p>
+<ul>
+<li>Base</li>
+<li>1/4 cup Greek yogurt</li>
+<li>1 tsp honey</li>
+</ul>
+<p>No PB/nuts — keeps it lighter on the stomach. Pair with game day shake if needed.</p>
+<hr />
+<h2>Notes</h2>
+<ul>
+<li>Prep night before in mason jar or container</li>
+<li>Add fresh fruit morning of (bananas brown, berries soften)</li>
+<li>Vanilla protein works best (chocolate gets muddy with fruit)</li>
+<li>Can do 2-3 jars at once for the week</li>
+<li>Chia thickens overnight — if too thick, splash of milk in the morning</li>
+</ul></details><details><summary>Protein Shake</summary><h1>Protein Shake</h1>
+<h2>Game Day Version (light, easy to digest)</h2>
+<p><strong>Calories:</strong> ~280 | <strong>Protein:</strong> ~32g</p>
+<ul>
+<li>1 scoop protein powder (PB chocolate or vanilla)</li>
+<li>5g creatine</li>
+<li>1 cup 2% milk</li>
+<li>1/2 cup berries (blueberries or strawberries)</li>
+</ul>
+<p><strong>Why this version:</strong> No fat-heavy add-ins (PB, chia) that slow digestion. You want fast-absorbing fuel before baseball/tennis. Light on the stomach.</p>
+<hr />
+<h2>Regular Day Version (more filling)</h2>
+<p><strong>Calories:</strong> ~450 | <strong>Protein:</strong> ~38g</p>
+<ul>
+<li>1 scoop protein powder</li>
+<li>5g creatine</li>
+<li>1 cup whole milk</li>
+<li>1/2 cup berries</li>
+<li>1 tbsp peanut butter (~100 cal, 4g protein)</li>
+<li>1 tbsp chia seeds (~60 cal, 2g protein)</li>
+<li>Drizzle honey (~30 cal) — optional</li>
+</ul>
+<p><strong>When to use:</strong> Non-sport days, or when shake is your main Meal 1 and you need it to hold you over.</p>
+<hr />
+<h2>Yogurt Version (when available)</h2>
+<p><strong>Calories:</strong> ~400 | <strong>Protein:</strong> ~42g</p>
+<ul>
+<li>1 scoop protein powder</li>
+<li>5g creatine</li>
+<li>1/2 cup Greek yogurt</li>
+<li>1/2 cup milk</li>
+<li>1/2 cup berries</li>
+<li>1 tbsp honey (optional)</li>
+</ul>
+<hr />
+<h2>Notes</h2>
+<ul>
+<li>Blend or shaker bottle — blender if using frozen berries/chia</li>
+<li>PB Chocolate powder pairs best with PB/berries</li>
+<li>Vanilla pairs best with honey/yogurt</li>
+<li>Creatine: tasteless, dissolves in anything</li>
+</ul></details><details><summary>Turkey Taco Wraps</summary><h1>Turkey Taco Wraps</h1>
+<p><strong>Calories:</strong> ~550 per serving | <strong>Protein:</strong> ~40g | <strong>Servings:</strong> 2-3</p>
+<h2>Ingredients</h2>
+<ul>
+<li>1.5 lbs ground turkey</li>
+<li>1 packet taco seasoning (or DIY: chili powder, cumin, garlic powder, paprika)</li>
+<li>Tortillas (2-3 per serving)</li>
+<li>Cheese</li>
+<li>Rotel or salsa</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Brown ground turkey in skillet, drain fat</li>
+<li>Add taco seasoning + a little water, simmer 5 min</li>
+<li>Serve in tortillas with cheese and rotel/salsa</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Cook full batch, use for 2-3 days</li>
+<li>Add frozen veggies (bell peppers, corn) to the meat for bulk</li>
+<li>~180 cal per tortilla, so adjust count to fit budget</li>
+</ul></details><h2>Food</h2><details><summary>Preferences</summary><h1>Food Preferences — Updated for Cholesterol Plan</h1>
+<h2>Proteins (PRIORITIZE)</h2>
+<ul>
+<li>Chicken breast / tenderloins (skinless)</li>
+<li>Turkey breast (ground turkey 99% lean)</li>
+<li>Salmon (2-3x per week — omega-3 powerhouse)</li>
+<li>Tuna (canned in water)</li>
+<li>Cod / tilapia / white fish</li>
+<li>Eggs (mostly whites, limit yolks to 3-4/week)</li>
+<li><strong>Go-to for wraps:</strong> 1 whole egg + 2 egg whites (saves 3.4g sat fat vs 3 whole, same protein)</li>
+<li>Shrimp — REMOVED (don't like)</li>
+</ul>
+<h2>Proteins (LIMIT or AVOID)</h2>
+<ul>
+<li>~~Beef~~ → only 1x/week max, lean cuts only</li>
+<li>~~Sausage / kielbasa~~ → eliminate</li>
+<li>~~Pork~~ → eliminate</li>
+<li>~~Fried chicken~~ → grilled/baked only</li>
+<li>~~Deli meat~~ → eliminate</li>
+</ul>
+<h2>Carbs / Starches</h2>
+<ul>
+<li>Oatmeal (DAILY — soluble fiber champion)</li>
+<li>Quinoa</li>
+<li>Sweet potatoes</li>
+<li>Potatoes (baked, not fried)</li>
+<li>Whole wheat pasta (occasionally)</li>
+<li>Brown rice (occasionally)</li>
+<li>Beans / lentils (count as protein + fiber + carb)</li>
+</ul>
+<h2>Vegetables (eat freely)</h2>
+<ul>
+<li>Broccoli</li>
+<li>Spinach / leafy greens</li>
+<li>Bell peppers</li>
+<li>Asparagus</li>
+<li>Zucchini</li>
+<li>Green beans</li>
+<li>Sweet potatoes</li>
+<li>Mushrooms</li>
+<li>Onions (cooked)</li>
+<li>Carrots — DON'T LIKE, don't buy (removed 2026-09-16)</li>
+<li>Tomatoes</li>
+</ul>
+<h2>Fruits</h2>
+<ul>
+<li>Apples (soluble fiber)</li>
+<li>Berries (raspberries, blueberries, strawberries)</li>
+<li>Bananas</li>
+<li>Oranges (soluble fiber)</li>
+</ul>
+<h2>Healthy Fats (DAILY)</h2>
+<ul>
+<li>Walnuts (omega-3 + fiber)</li>
+<li>Almonds</li>
+<li>Olive oil (cooking + dressing)</li>
+<li>Avocado</li>
+<li>Chia seeds</li>
+<li>Flax seeds</li>
+<li>Salmon / fatty fish</li>
+</ul>
+<h2>AVOID (raises LDL)</h2>
+<ul>
+<li>Cheese (occasional sprinkle only)</li>
+<li>Butter → use olive oil</li>
+<li>Fried anything</li>
+<li>Fast food</li>
+<li>Pizza</li>
+<li>Jaffa cakes / baked sweets</li>
+<li>Red meat more than 1x/week</li>
+<li>Processed meat (bacon, sausage, deli)</li>
+<li>Cream sauces</li>
+<li>Coconut oil</li>
+</ul>
+<h2>Snacks (GOOD)</h2>
+<ul>
+<li>Apple + almond butter</li>
+<li>Handful of walnuts/almonds</li>
+<li>Greek yogurt (nonfat or low-fat)</li>
+<li>Berries</li>
+<li>Hummus + veggies</li>
+<li>Popcorn (air-popped, no butter)</li>
+</ul>
+<h2>Cooking Methods</h2>
+<ul>
+<li>Baked / roasted</li>
+<li>Grilled (air fryer counts)</li>
+<li>Steamed</li>
+<li>Sautéed in olive oil</li>
+<li>NO deep frying, NO butter</li>
+</ul>
+<h2>Grocery Staples (weekly buy)</h2>
+<p><strong>Always keep on hand:</strong>
+- Chicken breast / tenderloins (frozen)
+- Salmon fillets (frozen or fresh)
+- Canned tuna
+- 99% lean ground turkey
+- Oats (overnight oats + regular)
+- Canned black beans, lentils, chickpeas
+- Chia seeds
+- Walnuts, almonds
+- Olive oil (cooking spray too)
+- Low-fat Greek yogurt
+- Frozen broccoli, spinach
+- Frozen berries
+- Apples, bananas
+- Sweet potatoes
+- Quinoa
+- Protein powder
+- Eggs
+- Mission Carb Balance tortillas — burrito (28g fiber!) AND taco size (18g fiber)</p>
+<p><strong>Nice to have:</strong>
+- Avocados
+- Hummus
+- Flax seeds
+- Whole wheat tortillas
+- Almond butter</p></details><details><summary>Restaurants</summary><h1>Restaurant Go-To Meals</h1>
+<h2>Key: 🔴 = Usual order | 🟢 = Healthy option</h2>
+<hr />
+<h2>Chipotle</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Burrito (double honey chicken, white rice, pinto beans, queso, sour cream, cheese)</td>
+<td>~1,500</td>
+<td>80g</td>
+<td>12g</td>
+<td>30g+</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Bowl: double chicken, NO rice, extra black beans, fajita veggies, fresh salsa, guac, lettuce</strong></td>
+<td>~780</td>
+<td>67g</td>
+<td>18g</td>
+<td>7g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>Bowl: chicken, brown rice, black beans, fajita veggies, fresh salsa, guac</td>
+<td>~880</td>
+<td>52g</td>
+<td>16g</td>
+<td>8g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Skip: queso, sour cream, cheese, tortilla. Guac is good fat — add it. Load up on beans + veggies.</em></p>
+<hr />
+<h2>Johnny's Tavern</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Buffalo N Bleu chicken wrap (crispy) + fries</td>
+<td>~1,300</td>
+<td>40g</td>
+<td>3g</td>
+<td>18g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Grilled chicken sandwich (no cheese, no mayo) + side salad</strong></td>
+<td>~500</td>
+<td>38g</td>
+<td>3g</td>
+<td>4g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ask for grilled not crispy, skip cheese and creamy sauces.</em></p>
+<hr />
+<h2>Hot Basil</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Chicken Pad Thai</td>
+<td>~900</td>
+<td>35g</td>
+<td>3g</td>
+<td>8g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Steamed chicken + vegetables with brown rice, sauce on side</strong></td>
+<td>~500</td>
+<td>35g</td>
+<td>5g</td>
+<td>3g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>Tom Yum soup + steamed protein</td>
+<td>~400</td>
+<td>30g</td>
+<td>2g</td>
+<td>3g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Thai is actually not bad — just avoid fried dishes and coconut milk curries.</em></p>
+<hr />
+<h2>Poncho's</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>5 carnitas street tacos</td>
+<td>~900</td>
+<td>50g</td>
+<td>5g</td>
+<td>15g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>5 chicken street tacos</strong></td>
+<td>~750</td>
+<td>50g</td>
+<td>5g</td>
+<td>7g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>3 chicken street tacos + side of black beans</td>
+<td>~550</td>
+<td>40g</td>
+<td>10g</td>
+<td>4g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Chicken instead of carnitas cuts sat fat in half. Add beans for fiber.</em></p>
+<hr />
+<h2>Taco Bell</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Grilled cheese burrito + chicken quesadilla + steak quesadilla</td>
+<td>~1,440</td>
+<td>68g</td>
+<td>6g</td>
+<td>30g+</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Chicken power bowl (no cheese, no sour cream, extra beans)</strong></td>
+<td>~400</td>
+<td>28g</td>
+<td>8g</td>
+<td>3g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Honestly — avoid Taco Bell entirely if you can. Almost everything is high sat fat (cheese, sour cream, fried shells).</em></p>
+<hr />
+<h2>Q39</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Burnt End Burger + BBQ beans</td>
+<td>~1,300</td>
+<td>55g</td>
+<td>6g</td>
+<td>25g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Smoked chicken breast (no sauce) + green beans or side salad</strong></td>
+<td>~400</td>
+<td>45g</td>
+<td>4g</td>
+<td>4g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>BBQ joints are tough — smoked chicken without sauce is your only real option.</em></p>
+<hr />
+<h2>Joe's KC BBQ</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Z-Man + fries</td>
+<td>~1,400</td>
+<td>50g</td>
+<td>4g</td>
+<td>25g+</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Turkey breast plate (no fries) + beans</strong></td>
+<td>~450</td>
+<td>40g</td>
+<td>8g</td>
+<td>4g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Turkey breast is the leanest meat at a BBQ joint. Skip the fries.</em></p>
+<hr />
+<h2>Red Door Grill</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Spicy Blue Burger + sweet potato fries</td>
+<td>~1,400</td>
+<td>45g</td>
+<td>6g</td>
+<td>22g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Grilled salmon + veggies (if available)</strong></td>
+<td>~500</td>
+<td>40g</td>
+<td>4g</td>
+<td>5g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>Grilled chicken sandwich, no cheese + side salad</td>
+<td>~550</td>
+<td>38g</td>
+<td>3g</td>
+<td>5g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ask what fish/grilled options they have. Skip burgers and fried sides.</em></p>
+<hr />
+<h2>KMachos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Golden Chicken Chimi</td>
+<td>~1,100</td>
+<td>40g</td>
+<td>4g</td>
+<td>20g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Chicken fajitas (no sour cream, no cheese, extra peppers)</strong></td>
+<td>~550</td>
+<td>40g</td>
+<td>5g</td>
+<td>5g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Fajitas with corn tortillas and skip the fried/creamy stuff.</em></p>
+<hr />
+<h2>Dutch Bros</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>Sugar-Free Caramelizer (medium, nonfat)</td>
+<td>~240</td>
+<td>8g</td>
+<td>0g</td>
+<td>0g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td><strong>Same — already the healthy choice</strong></td>
+<td>~240</td>
+<td>8g</td>
+<td>0g</td>
+<td>0g</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>This is fine as-is. Sugar-free + nonfat. No change needed.</em></p>
+<hr />
+<h2>Smalls Sliders</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Meal</th>
+<th>Cal</th>
+<th>Protein</th>
+<th>Fiber</th>
+<th>Sat Fat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>2 BBQ Bacon + 1 Original</td>
+<td>~850</td>
+<td>36g</td>
+<td>2g</td>
+<td>18g</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>❌ <strong>No good option — skip entirely</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Sliders are all high sat fat (beef + cheese + bacon). No healthy modification available.</em></p>
+<hr />
+<h2>Summary</h2>
+<p><strong>Best restaurants for the plan:</strong>
+1. Chipotle (bowl, no cheese/queso) — high protein + fiber
+2. Poncho's (chicken tacos) — lean, simple
+3. Hot Basil (steamed, sauce on side) — light and clean
+4. Joe's KC (turkey breast + beans) — surprisingly good option</p>
+<p><strong>Avoid entirely:</strong>
+- Smalls Sliders (no good option)
+- Taco Bell (everything is cheese/fried)</p>
+<p><strong>Rule of thumb at any restaurant:</strong>
+- Grilled chicken or fish
+- No cheese, no cream sauces, no fried
+- Ask for veggies/beans instead of fries
+- Sauce on the side</p></details></main>
+<nav><button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="workout">Workout</button><button data-tab="groceries">Groceries</button><button data-tab="plan">Plan</button><button data-tab="recipes">Recipes</button></nav>
+<script>
+const D = {"days": [{"date": "2026-11-30", "label": "Mon 11/30", "meal1": "Tuna + black bean bowl", "dinner": "Wife: breakfast burrito (1)", "snack": "Yogurt protein bowl", "move": "<strong>Walk 20-30 min<\/strong> (first in 5 weeks)", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-01", "label": "Tue 12/1", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife: breakfast burrito (1) - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk 20-30 min, easy", "fast": true, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-02", "label": "Wed 12/2", "meal1": "Overnight oats (make Tue night)", "dinner": "Wife: fish tacos (likely) or chili", "snack": "Yogurt + berries", "move": "Groceries AM. Walk + <strong>light strength<\/strong> (warm-up + 1 round)", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-03", "label": "Thu 12/3", "meal1": "Rotisserie chicken + black bean wrap", "dinner": "<strong>Eating out<\/strong>", "snack": "Skip", "move": "<strong>Weigh-in.<\/strong> Walk + mobility", "fast": false, "strength": false, "eatout": true, "date_night": false}, {"date": "2026-12-04", "label": "Fri 12/4", "meal1": "Chicken + black bean bowl", "dinner": "<strong>Date night<\/strong> (usual)", "snack": "Skip", "move": "Walk + <strong>light strength<\/strong> (1 round)", "fast": false, "strength": true, "eatout": false, "date_night": true}, {"date": "2026-12-05", "label": "Sat 12/5", "meal1": "Chicken + black bean wrap", "dinner": "Chili? / date night if moved", "snack": "Protein shake", "move": "Walk", "fast": false, "strength": false, "eatout": false, "date_night": true}, {"date": "2026-12-06", "label": "Sun 12/6", "meal1": "Overnight oats", "dinner": "TBD", "snack": "Protein shake", "move": "Rest or easy walk", "fast": false, "strength": false, "eatout": false, "date_night": false}], "session": "<h2>The session (~20-25 min)<\/h2>\n<h3>Warm-up - 4 min, every time<\/h3>\n<ul>\n<li>March in place - 1 min<\/li>\n<li>Cat-cow - 8 slow reps (loosens the back)<\/li>\n<li>Glute bridge - 10<\/li>\n<li>Band pull-aparts - 15<\/li>\n<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher<\/strong>)<\/li>\n<\/ul>\n<h3>Circuit (1 round in week 1, then 2-3)<\/h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Exercise<\/th>\n<th>Reps<\/th>\n<th>Notes<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Goblet squat to a chair<\/td>\n<td>10<\/td>\n<td>Chair limits depth, easy on knees and back<\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Glute bridge (dumbbell on hips from week 2)<\/td>\n<td>12<\/td>\n<td>Stands in for the deadlift while the back heals<\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Dumbbell floor press<\/td>\n<td>10<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-arm row, hand on a chair<\/td>\n<td>10 each<\/td>\n<td>Flat back<\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Bird-dog, 3-sec hold<\/td>\n<td>6 each side<\/td>\n<td>Back stability<\/td>\n<\/tr>\n<tr>\n<td>6<\/td>\n<td>Dead bug<\/td>\n<td>8 each side<\/td>\n<td>Lower back pressed into the floor<\/td>\n<\/tr>\n<tr>\n<td>7<\/td>\n<td>Side plank (knees down to start)<\/td>\n<td>20 sec each<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<h3>Cooldown - 2 min<\/h3>\n<ul>\n<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.<\/li>\n<\/ul>", "weekMeals": {"2026-11-30": "<h2>Meals using what's on hand (Mon-Wed)<\/h2>\n<p><strong>Tuna + black bean bowl<\/strong> - <strong>~600 cal<\/strong> (James's labels: 2 cans tuna + 1 full can black beans) \u00b7 ~75g protein \u00b7 ~20g fiber \u00b7 ~1g sat fat\n- 2 cans tuna (drained) + 1 can black beans (rinsed, warm in microwave)\n- Season: salt, pepper, garlic powder, hot sauce, lemon or a little olive oil if you have it\n- Earlier estimate of ~460 assumed 1 cup of beans (a can is ~1.5 cups) and the low end for tuna. Use the label numbers.<\/p>\n<p><strong>Yogurt protein bowl<\/strong> - ~400 cal \u00b7 45g protein \u00b7 8g fiber \u00b7 ~1g sat fat\n- 1 cup nonfat Greek yogurt + 1 scoop protein powder stirred in + 1 cup berries + 1/2 cup dry oats<\/p>\n<p><strong>Overnight oats<\/strong> (make the night before) - ~450 cal \u00b7 40g protein \u00b7 9g fiber \u00b7 ~1g sat fat\n- 1/2 cup oats + 1 scoop protein powder + 1/2 cup Greek yogurt + 1/2 cup water or milk + berries\n- Add 1 tbsp chia once you have it (+5g fiber)<\/p>\n<p><strong>Protein shake<\/strong> - ~200 cal \u00b7 28g protein\n- 1 scoop powder + berries + water/milk, blended<\/p>"}, "built": "Mon Nov 30, 10:32 AM"};
+const $ = s => document.querySelector(s);
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let offset = 0;
+{ const m = location.hash.match(/(\d{4}-\d{2}-\d{2})/);   // #2026-12-02 opens that day
+  if (m) { const t = new Date(m[1]+'T12:00'), n = new Date(); n.setHours(12,0,0,0); offset = Math.round((t-n)/864e5); } }
+
+function show(tab){
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'tab-'+tab));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.tab));
+
+function itemsFor(day, dow){
+  const it = [];
+  it.push(['7:00', 'Wake up, water. BP reading before coffee.']);
+  if (dow === 4) it.push(['7:15', '<b>Weigh-in</b> (after bathroom, before coffee). Log it in the tracker.']);
+  it.push(['8:30', day.fast ? 'Coffee - <b>black</b> (fast day)' : 'Coffee. Last caffeine by 3:30.']);
+  it.push(['Late AM', day.move + (day.strength ? ' <span class="mute">(session below)</span>' : '')]);
+  it.push(['12:00', day.fast ? '<b>Fast</b> - water + black coffee until dinner' : '<b>Meal 1:</b> ' + day.meal1]);
+  it.push(['3:30-5', '<b>Dinner:</b> ' + day.dinner]);
+  it.push(['By 7:00', '<b>Snack:</b> ' + day.snack + '. Window closes at 7.']);
+  it.push(['Night', 'Log today in Cronometer. Metamucil before bed.']);
+  if (dow === 2) it.push(['Night', 'Grocery list for tomorrow + ask what she is cooking']);
+  return it;
+}
+
+function renderToday(){
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  const key = iso(d), dow = d.getDay();
+  const day = D.days.find(x => x.date === key);
+  const title = d.toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'});
+  let h = `<div class="daynav"><button id="prev">&lsaquo;</button><div><h1>${offset===0?'Today':title}</h1>
+           <div class="mute">${offset===0?title:''}</div></div><button id="next">&rsaquo;</button></div>`;
+  if (!day){
+    h += `<p>No plan for this day yet.</p><p class="mute">The newest week file covers ${D.days.length ? D.days[0].label+' to '+D.days[D.days.length-1].label : 'nothing'}.</p>`;
+  } else {
+    const tags = [];
+    if (day.fast) tags.push('<span class="tag fast">Fast day</span>');
+    if (dow === 4) tags.push('<span class="tag weigh">Weigh-in</span>');
+    if (dow === 3) tags.push('<span class="tag">Groceries</span>');
+    if (day.eatout) tags.push('<span class="tag">Eating out</span>');
+    if (day.date_night) tags.push('<span class="tag">Date night</span>');
+    if (day.strength) tags.push('<span class="tag">Strength</span>');
+    h += `<div class="tags">${tags.join('')}</div><div class="progress"><div id="bar"></div></div><ul class="items">`;
+    itemsFor(day, dow).forEach(([t, w], i) => {
+      h += `<li><label><input type="checkbox" data-key="d:${key}:${i}"><span class="t">${t}</span><span class="w">${w}</span></label></li>`;
+    });
+    h += '</ul>';
+    if (day.strength) h += `<details open><summary>Today's session</summary>${D.session}</details>`;
+    const meals = Object.values(D.weekMeals).join('');
+    if (meals) h += `<details><summary>Meal recipes this week</summary>${meals}</details>`;
+  }
+  h += `<p class="mute">Updated ${D.built}</p>`;
+  $('#today').innerHTML = h;
+  $('#prev').onclick = () => { offset--; renderToday(); };
+  $('#next').onclick = () => { offset++; renderToday(); };
+  wire($('#today'));
+}
+
+function wire(root){
+  root.querySelectorAll('input[type=checkbox][data-key]').forEach(cb => {
+    const k = 'hp:' + cb.dataset.key, saved = localStorage.getItem(k);
+    if (saved !== null) cb.checked = saved === '1';
+    const mark = () => { const li = cb.closest('li'); if (li) li.classList.toggle('done', cb.checked); progress(); };
+    cb.onchange = () => { localStorage.setItem(k, cb.checked ? '1' : '0'); mark(); };
+    mark();
+  });
+}
+function progress(){
+  const bar = $('#bar'); if (!bar) return;
+  const all = document.querySelectorAll('#today .items input'), done = [...all].filter(c => c.checked).length;
+  bar.style.width = (all.length ? 100*done/all.length : 0) + '%';
+}
+
+const todayKey = iso(new Date());
+document.querySelectorAll('.day').forEach(el => el.classList.toggle('today', el.dataset.date === todayKey));
+wire($('#tab-groceries'));
+const clr = $('#clear-g');
+if (clr) clr.onclick = () => { document.querySelectorAll('#tab-groceries input').forEach(cb => { cb.checked = false; localStorage.setItem('hp:'+cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); }); };
+renderToday();
+show((location.hash.match(/tab=(\w+)/) || [])[1] || 'today');
+document.addEventListener('visibilitychange', () => { if (!document.hidden && offset === 0) renderToday(); });
+</script>
+</body></html>
