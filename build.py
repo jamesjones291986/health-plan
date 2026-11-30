@@ -31,14 +31,16 @@ CAT_NAME = {c: n for c, n, _ in CATS}
 
 # ---------- markdown helpers
 
-def md(text):
+def md(text, key='g'):
     out = markdown.markdown(text, extensions=MD_EXT)
     out = out.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
 
+    prefix = key
+
     def box(m):  # "- [ ] item" -> a checkbox that remembers its state
         checked, label = m.group(1).strip().lower() == 'x', m.group(2)
-        key = re.sub(r'<[^>]+>', '', label).strip()
-        return (f'<li class="task"><label><input type="checkbox" data-key="g:{html.escape(key, quote=True)}"'
+        label_key = re.sub(r'<[^>]+>', '', label).strip()
+        return (f'<li class="task"><label><input type="checkbox" data-key="{prefix}:{html.escape(label_key, quote=True)}"'
                 f'{" checked" if checked else ""}> <span>{label}</span></label>')
     return re.sub(r'<li>\[([ xX])\]\s*(.*?)(?=</li>|<ul>|<ol>)', box, out, flags=re.S)
 
@@ -65,7 +67,7 @@ def table_rows(block):
 
 
 def latest(folder):
-    files = sorted((ROOT / folder).glob('*.md'))
+    files = sorted((ROOT / folder).glob('[0-9]*.md'))     # dated files only
     return files[-1] if files else None
 
 
@@ -177,8 +179,13 @@ def build():
         recipe_pages(recipes),
         page('workout', md(workout) + md((ROOT / 'workouts/baseball-warmup.md').read_text())),
         page('week', week_html),
-        page('groceries', (md(groceries.read_text()) + '<button id="clear-g">Uncheck all</button>')
-             if groceries else '<p>No list yet.</p>'),
+        page('groceries',
+             '<div class="grocery" data-group="week">'
+             + (md(groceries.read_text(), key=f'g:{groceries.stem}') if groceries else '<p>No list yet.</p>')
+             + '<button class="clear">Uncheck all</button></div>'
+             '<div class="grocery" data-group="all" style="margin-top:34px">'
+             + md((ROOT / 'groceries/staples.md').read_text(), key='a')
+             + '<button class="clear">Uncheck all</button></div>'),
         page('plan', md(plan) + ''.join(
             f'<details class="card"><summary>{n}</summary>{md((ROOT / "food" / f).read_text())}</details>'
             for n, f in [('Food preferences', 'preferences.md'), ('Restaurant picks', 'restaurants.md')])),
@@ -253,7 +260,7 @@ details.card summary{font-weight:600;cursor:pointer;padding:8px 0}
 .day.today{outline:2px solid var(--acc)}
 .day p{margin:6px 0}
 .daynav{display:flex;justify-content:space-between;align-items:center}
-.daynav > a,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
+.daynav > a,.clear{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 6px}
 .progress div{height:100%;background:var(--ok);width:0}
 </style></head>
@@ -362,9 +369,9 @@ document.addEventListener('click', e => {
 const todayKey = iso(new Date());
 document.querySelectorAll('.day').forEach(el => el.classList.toggle('today', el.dataset.date === todayKey));
 wire($('#p-groceries'));
-const clr = $('#clear-g');
-if (clr) clr.onclick = () => document.querySelectorAll('#p-groceries input').forEach(cb => {
-  cb.checked = false; localStorage.setItem('hp:' + cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); });
+document.querySelectorAll('.grocery .clear').forEach(btn => btn.onclick = () =>
+  btn.closest('.grocery').querySelectorAll('input').forEach(cb => {
+    cb.checked = false; localStorage.setItem('hp:' + cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); }));
 route();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && /^#?(today)?$/.test(location.hash)) route(); });
 </script>

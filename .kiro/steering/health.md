@@ -15,7 +15,11 @@ details in it. Those go in `Health Tracker.xlsx` (OneDrive `Personal/Health/`), 
   Put "FAST" in Meal 1 on fast days, "strength" in Move on strength days,
   "Eating out" / "Date night" in Dinner.
 - `workouts/plan.md`: program. `build.py` pulls the `## The session` section into strength days.
-- `groceries/YYYY-MM-DD.md`: `- [ ]` items become checkboxes on the page.
+- `groceries/YYYY-MM-DD.md`: this week's list (top of the Groceries page), grouped by what
+  it's for (batch A, batch B, snacks, restock). `groceries/staples.md`: everything we use,
+  by store section (bottom of the page). Add new recipe ingredients to staples. `- [ ]`
+  items become checkboxes.
+- `## Day by day` may have a 6th column, Prep (shown as a checklist item on Today).
 - `recipes/{lunch,snack,dinner}/name.md`: one recipe per file, same layout every time:
   `# Title`, then `<!-- match: regex | also: snack -->` (the regex links the recipe to
   week-plan text on the Today page; `also` lists it under another category), then a bold
@@ -23,6 +27,10 @@ details in it. Those go in `Health Tracker.xlsx` (OneDrive `Personal/Health/`), 
   and prep time, then `## Ingredients`, `## Steps`, and optional `## Swaps` / `## Notes`.
 
 ## Weekly rhythm
+- Weeks run **Wednesday -> Tuesday** (grocery day to fast day). Lunches are two 3-day
+  batches: Wed-Fri one rotisserie chicken; Sat-Mon a batch made Fri night or Sat
+  (overnight oats, turkey taco meat, or air fryer chicken + rice, rotating). One-off meals
+  are fine to fill gaps. Each week gets its own `weeks/YYYY-MM-DD.md` (the Wednesday date).
 - Thursday: weigh-in (morning, before coffee/food) and eating-out night.
 - Tuesday: fast day; that night build the grocery list and ask what the wife is cooking.
 - Wednesday morning: groceries.

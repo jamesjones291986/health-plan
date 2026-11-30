@@ -54,7 +54,7 @@ details.card summary{font-weight:600;cursor:pointer;padding:8px 0}
 .day.today{outline:2px solid var(--acc)}
 .day p{margin:6px 0}
 .daynav{display:flex;justify-content:space-between;align-items:center}
-.daynav > a,#clear-g{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
+.daynav > a,.clear{background:var(--card);color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-size:15px;text-decoration:none}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 6px}
 .progress div{height:100%;background:var(--ok);width:0}
 </style></head>
@@ -547,47 +547,123 @@ Meal 1 or snack for another one from the same list.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Actual totals and the Thursday weigh-in go in <code>Health Tracker.xlsx</code> on OneDrive.</p></section><section class="page" id="p-groceries"><h1>Grocery List - Wednesday 12/2</h1>
+<p>Actual totals and the Thursday weigh-in go in <code>Health Tracker.xlsx</code> on OneDrive.</p></section><section class="page" id="p-groceries"><div class="grocery" data-group="week"><h1>This week - Wednesday 12/2</h1>
 <p>For the week of Wed 12/2 -&gt; Tue 12/8. Check off what's already in the house.</p>
 <h2>Batch A - chicken lunches (Wed-Fri)</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:Rotisserie chicken x1"> <span>Rotisserie chicken x1</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Black beans, canned x1 (1/2 cup per lunch)"> <span>Black beans, canned x1 (1/2 cup per lunch)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Carb Balance (high-fiber) burrito tortillas"> <span>Carb Balance (high-fiber) burrito tortillas</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Microwave brown rice, 1 pouch (Thursday&#x27;s bowl)"> <span>Microwave brown rice, 1 pouch (Thursday's bowl)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Salsa (jar)"> <span>Salsa (jar)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Rotisserie chicken x1"> <span>Rotisserie chicken x1</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Black beans, canned x1 (1/2 cup per lunch)"> <span>Black beans, canned x1 (1/2 cup per lunch)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Carb Balance (high-fiber) burrito tortillas"> <span>Carb Balance (high-fiber) burrito tortillas</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Microwave brown rice, 1 pouch (Thursday&#x27;s bowl)"> <span>Microwave brown rice, 1 pouch (Thursday's bowl)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Salsa (jar)"> <span>Salsa (jar)</span></label></li>
 </ul>
 <h2>Batch B - overnight oats (Sat-Mon, 3 jars)</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:Oats (need 1 1/2 cups)"> <span>Oats (need 1 1/2 cups)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Chia seeds"> <span>Chia seeds</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Protein powder (need 3 scoops)"> <span>Protein powder (need 3 scoops)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Nonfat Greek yogurt - covered by the tubs below"> <span>Nonfat Greek yogurt - covered by the tubs below</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Oats (need 1 1/2 cups)"> <span>Oats (need 1 1/2 cups)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Chia seeds"> <span>Chia seeds</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Protein powder (need 3 scoops)"> <span>Protein powder (need 3 scoops)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Nonfat Greek yogurt - covered by the tubs below"> <span>Nonfat Greek yogurt - covered by the tubs below</span></label></li>
 </ul>
 <h2>Snacks (one-offs)</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:Nonfat Greek yogurt, 32 oz tubs x2 (oats + yogurt snacks)"> <span>Nonfat Greek yogurt, 32 oz tubs x2 (oats + yogurt snacks)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Frozen berries, big bag (oats, shakes, yogurt)"> <span>Frozen berries, big bag (oats, shakes, yogurt)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Unsweetened almond milk"> <span>Unsweetened almond milk</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Apples"> <span>Apples</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Almond butter"> <span>Almond butter</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Nonfat Greek yogurt, 32 oz tubs x2 (oats + yogurt snacks)"> <span>Nonfat Greek yogurt, 32 oz tubs x2 (oats + yogurt snacks)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Frozen berries, big bag (oats, shakes, yogurt)"> <span>Frozen berries, big bag (oats, shakes, yogurt)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Unsweetened almond milk"> <span>Unsweetened almond milk</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Apples"> <span>Apples</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Almond butter"> <span>Almond butter</span></label></li>
 </ul>
 <h2>Pantry restock (only if low)</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:Canned tuna in water (backup lunch)"> <span>Canned tuna in water (backup lunch)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Black or cannellini beans, an extra can (backup lunch)"> <span>Black or cannellini beans, an extra can (backup lunch)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Metamucil / fish oil"> <span>Metamucil / fish oil</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Canned tuna in water (backup lunch)"> <span>Canned tuna in water (backup lunch)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Black or cannellini beans, an extra can (backup lunch)"> <span>Black or cannellini beans, an extra can (backup lunch)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Metamucil / fish oil"> <span>Metamucil / fish oil</span></label></li>
 </ul>
 <h2>Other</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:Urea foot cream (cracked heel)"> <span>Urea foot cream (cracked heel)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Urea foot cream (cracked heel)"> <span>Urea foot cream (cracked heel)</span></label></li>
 </ul>
 <h2>For her chili / fish tacos (if she's open to it)</h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="g:93%+ lean ground beef or ground turkey (chili)"> <span>93%+ lean ground beef or ground turkey (chili)</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:White fish (cod or tilapia) to bake, not fried"> <span>White fish (cod or tilapia) to bake, not fried</span></label></li>
-<li class="task"><label><input type="checkbox" data-key="g:Shredded cabbage / slaw mix, corn tortillas"> <span>Shredded cabbage / slaw mix, corn tortillas</span></label></li>
-</ul><button id="clear-g">Uncheck all</button></section><section class="page" id="p-plan"><h1>Current Plan (restart, Nov 30 2026)</h1>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:93%+ lean ground beef or ground turkey (chili)"> <span>93%+ lean ground beef or ground turkey (chili)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:White fish (cod or tilapia) to bake, not fried"> <span>White fish (cod or tilapia) to bake, not fried</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="g:2026-12-02:Shredded cabbage / slaw mix, corn tortillas"> <span>Shredded cabbage / slaw mix, corn tortillas</span></label></li>
+</ul><button class="clear">Uncheck all</button></div><div class="grocery" data-group="all" style="margin-top:34px"><h1>Everything we use</h1>
+<p>Every item from the recipes and the plan, by store section. Use it to build the weekly
+list or to check the pantry.</p>
+<h2>Meat / fish / eggs</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Rotisserie chicken (1 = 3 lunches)"> <span>Rotisserie chicken (1 = 3 lunches)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Chicken tenderloins, frozen"> <span>Chicken tenderloins, frozen</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Canned chicken"> <span>Canned chicken</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Ground turkey, 99% lean"> <span>Ground turkey, 99% lean</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Canned tuna in water"> <span>Canned tuna in water</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:White fish (cod or tilapia)"> <span>White fish (cod or tilapia)</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Salmon"> <span>Salmon</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Liquid egg whites"> <span>Liquid egg whites</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Eggs"> <span>Eggs</span></label></li>
+</ul>
+<h2>Dairy</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Nonfat Greek yogurt, 32 oz tubs"> <span>Nonfat Greek yogurt, 32 oz tubs</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Unsweetened almond milk"> <span>Unsweetened almond milk</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Light shredded cheese (small amounts only)"> <span>Light shredded cheese (small amounts only)</span></label></li>
+</ul>
+<h2>Produce</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Apples"> <span>Apples</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Bell peppers"> <span>Bell peppers</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Broccoli"> <span>Broccoli</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Spinach"> <span>Spinach</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Lemons"> <span>Lemons</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Shredded cabbage / slaw mix"> <span>Shredded cabbage / slaw mix</span></label></li>
+</ul>
+<h2>Frozen</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Frozen berries, big bag"> <span>Frozen berries, big bag</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Frozen broccoli"> <span>Frozen broccoli</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Frozen peppers and onions"> <span>Frozen peppers and onions</span></label></li>
+</ul>
+<h2>Bread / tortillas / grains</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Carb Balance burrito tortillas"> <span>Carb Balance burrito tortillas</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Carb Balance taco tortillas"> <span>Carb Balance taco tortillas</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Corn tortillas"> <span>Corn tortillas</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Oats"> <span>Oats</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Microwave brown rice or quinoa pouches"> <span>Microwave brown rice or quinoa pouches</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Brown rice, bag"> <span>Brown rice, bag</span></label></li>
+</ul>
+<h2>Canned / jarred</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Black beans"> <span>Black beans</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Cannellini (white) beans"> <span>Cannellini (white) beans</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Rotel"> <span>Rotel</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Salsa"> <span>Salsa</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Hummus"> <span>Hummus</span></label></li>
+</ul>
+<h2>Baking / spices / oils</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Chia seeds"> <span>Chia seeds</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Olive oil"> <span>Olive oil</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Taco seasoning"> <span>Taco seasoning</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Garlic powder"> <span>Garlic powder</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Paprika"> <span>Paprika</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Cinnamon"> <span>Cinnamon</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Hot sauce"> <span>Hot sauce</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Mustard"> <span>Mustard</span></label></li>
+</ul>
+<h2>Snacks / nuts</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Almond butter"> <span>Almond butter</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Walnuts or almonds"> <span>Walnuts or almonds</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Protein powder"> <span>Protein powder</span></label></li>
+</ul>
+<h2>Health</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="a:Metamucil"> <span>Metamucil</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Fish oil"> <span>Fish oil</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Creatine"> <span>Creatine</span></label></li>
+<li class="task"><label><input type="checkbox" data-key="a:Urea foot cream"> <span>Urea foot cream</span></label></li>
+</ul><button class="clear">Uncheck all</button></div></section><section class="page" id="p-plan"><h1>Current Plan (restart, Nov 30 2026)</h1>
 <p>This file is the source of truth for how each day runs.</p>
 <p>Personal numbers (weigh-ins, BP, labs, daily food totals, injury notes) are <strong>not in
 this repo</strong>. They live in <code>Health Tracker.xlsx</code> in the Personal/Health folder on OneDrive.</p>
@@ -1377,7 +1453,7 @@ back-friendly until the back is pain-free for a week).
 - Ask for veggies/beans instead of fries
 - Sauce on the side</p></details></section>
 <script>
-const D = {"days": [{"date": "2026-11-30", "label": "Mon 11/30", "meal1": "Tuna + white (cannellini) bean bowl", "dinner": "Wife: breakfast burrito (1)", "snack": "Yogurt protein bowl", "move": "<strong>Walk 20-30 min<\/strong> (first in 5 weeks)", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-01", "label": "Tue 12/1", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife: breakfast burrito (1) - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk 20-30 min, easy", "prep": "Check the grocery list for tomorrow", "fast": true, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-02", "label": "Wed 12/2", "meal1": "Chicken + black bean wrap (batch A, 1 of 3)", "dinner": "Wife: fish tacos (likely) or chili", "snack": "Yogurt + berries", "move": "Groceries AM. Walk + <strong>light strength<\/strong> (warm-up + 1 round)", "prep": "Shred the rotisserie chicken into 3 containers", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-03", "label": "Thu 12/3", "meal1": "Chicken + black bean bowl (batch A, 2 of 3)", "dinner": "<strong>Eating out<\/strong>", "snack": "Skip", "move": "<strong>Weigh-in.<\/strong> Walk + mobility", "prep": "", "fast": false, "strength": false, "eatout": true, "date_night": false}, {"date": "2026-12-04", "label": "Fri 12/4", "meal1": "Chicken + black bean wrap (batch A, 3 of 3)", "dinner": "<strong>Date night<\/strong> (usual)", "snack": "Skip", "move": "Walk + <strong>light strength<\/strong> (1 round)", "prep": "Make 3 jars of overnight oats (Sat-Mon)", "fast": false, "strength": true, "eatout": false, "date_night": true}, {"date": "2026-12-05", "label": "Sat 12/5", "meal1": "Overnight oats (batch B, 1 of 3)", "dinner": "Wife's meal (chili?)", "snack": "Protein shake", "move": "Walk 30 min", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-06", "label": "Sun 12/6", "meal1": "Overnight oats (batch B, 2 of 3)", "dinner": "Wife's meal", "snack": "Yogurt protein bowl", "move": "Rest or easy walk", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-07", "label": "Mon 12/7", "meal1": "Overnight oats (batch B, 3 of 3)", "dinner": "Wife's meal", "snack": "Protein shake", "move": "Walk 30-40 min + <strong>strength<\/strong> (2 rounds, week 2)", "prep": "Last food by 7 PM (fast tomorrow)", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-08", "label": "Tue 12/8", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife's meal - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk only", "prep": "Grocery list for Wed + ask her dinners. Pick next week's batch B.", "fast": true, "strength": false, "eatout": false, "date_night": false}], "session": "<h2>The session (~20-25 min)<\/h2>\n<h3>Warm-up - 4 min, every time<\/h3>\n<ul>\n<li>March in place - 1 min<\/li>\n<li>Cat-cow - 8 slow reps (loosens the back)<\/li>\n<li>Glute bridge - 10<\/li>\n<li>Band pull-aparts - 15<\/li>\n<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher<\/strong>)<\/li>\n<\/ul>\n<h3>Circuit (1 round in week 1, then 2-3)<\/h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Exercise<\/th>\n<th>Reps<\/th>\n<th>Notes<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Goblet squat to a chair<\/td>\n<td>10<\/td>\n<td>Chair limits depth, easy on knees and back<\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Glute bridge (dumbbell on hips from week 2)<\/td>\n<td>12<\/td>\n<td>Stands in for the deadlift while the back heals<\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Dumbbell floor press<\/td>\n<td>10<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-arm row, hand on a chair<\/td>\n<td>10 each<\/td>\n<td>Flat back<\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Bird-dog, 3-sec hold<\/td>\n<td>6 each side<\/td>\n<td>Back stability<\/td>\n<\/tr>\n<tr>\n<td>6<\/td>\n<td>Dead bug<\/td>\n<td>8 each side<\/td>\n<td>Lower back pressed into the floor<\/td>\n<\/tr>\n<tr>\n<td>7<\/td>\n<td>Side plank (knees down to start)<\/td>\n<td>20 sec each<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<h3>Cooldown - 2 min<\/h3>\n<ul>\n<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.<\/li>\n<\/ul>", "recipes": [{"id": "chicken-bean-bowl", "cat": "lunch", "title": "Chicken + Black Bean Bowl", "macros": "~480 cal \u00b7 45g protein \u00b7 11g fiber \u00b7 2g sat fat", "match": "chicken \\+ black bean bowl|chicken bean bowl"}, {"id": "chicken-bean-wrap", "cat": "lunch", "title": "Chicken + Black Bean Wrap", "macros": "~500 cal \u00b7 48g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "wrap"}, {"id": "chicken-hummus-plate", "cat": "lunch", "title": "Chicken + Hummus Plate", "macros": "~450 cal \u00b7 42g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "hummus"}, {"id": "overnight-oats", "cat": "lunch", "title": "Overnight Oats", "macros": "~450 cal \u00b7 42g protein \u00b7 11g fiber \u00b7 1g sat fat", "match": "overnight oats|\\boats\\b"}, {"id": "tuna-bean-bowl", "cat": "lunch", "title": "Tuna + Bean Bowl", "macros": "~600 cal \u00b7 75g protein \u00b7 18-20g fiber \u00b7 1g sat fat", "match": "tuna"}, {"id": "yogurt-protein-bowl", "cat": "lunch", "title": "Yogurt Protein Bowl", "macros": "Lunch: ~530 cal \u00b7 60g protein \u00b7 10g fiber \u00b7 1g sat fat / Snack: ~250 cal \u00b7 35g protein", "match": "yogurt"}, {"id": "apple-almond-butter", "cat": "snack", "title": "Apple + Almond Butter", "macros": "~200 cal \u00b7 4g protein \u00b7 6g fiber \u00b7 1g sat fat", "match": "apple"}, {"id": "protein-shake", "cat": "snack", "title": "Protein Shake", "macros": "~280 cal \u00b7 27g protein \u00b7 9g fiber \u00b7 0.5g sat fat", "match": "shake"}, {"id": "air-fryer-chicken", "cat": "dinner", "title": "Air Fryer Chicken, Rice + Broccoli", "macros": "~560 cal \u00b7 58g protein \u00b7 9g fiber \u00b7 1.5g sat fat", "match": "air fryer"}, {"id": "chicken-burrito-bowl", "cat": "dinner", "title": "Chicken Burrito Bowl", "macros": "~550 cal \u00b7 50g protein \u00b7 12g fiber \u00b7 2g sat fat", "match": "burrito bowl"}, {"id": "egg-white-scramble", "cat": "dinner", "title": "Egg White Scramble", "macros": "~350 cal \u00b7 38g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "scramble"}, {"id": "turkey-taco-wraps", "cat": "dinner", "title": "Turkey Taco Wraps", "macros": "~450 cal \u00b7 58g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "turkey taco"}], "built": "Mon Nov 30, 11:00 AM"};
+const D = {"days": [{"date": "2026-11-30", "label": "Mon 11/30", "meal1": "Tuna + white (cannellini) bean bowl", "dinner": "Wife: breakfast burrito (1)", "snack": "Yogurt protein bowl", "move": "<strong>Walk 20-30 min<\/strong> (first in 5 weeks)", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-01", "label": "Tue 12/1", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife: breakfast burrito (1) - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk 20-30 min, easy", "prep": "Check the grocery list for tomorrow", "fast": true, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-02", "label": "Wed 12/2", "meal1": "Chicken + black bean wrap (batch A, 1 of 3)", "dinner": "Wife: fish tacos (likely) or chili", "snack": "Yogurt + berries", "move": "Groceries AM. Walk + <strong>light strength<\/strong> (warm-up + 1 round)", "prep": "Shred the rotisserie chicken into 3 containers", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-03", "label": "Thu 12/3", "meal1": "Chicken + black bean bowl (batch A, 2 of 3)", "dinner": "<strong>Eating out<\/strong>", "snack": "Skip", "move": "<strong>Weigh-in.<\/strong> Walk + mobility", "prep": "", "fast": false, "strength": false, "eatout": true, "date_night": false}, {"date": "2026-12-04", "label": "Fri 12/4", "meal1": "Chicken + black bean wrap (batch A, 3 of 3)", "dinner": "<strong>Date night<\/strong> (usual)", "snack": "Skip", "move": "Walk + <strong>light strength<\/strong> (1 round)", "prep": "Make 3 jars of overnight oats (Sat-Mon)", "fast": false, "strength": true, "eatout": false, "date_night": true}, {"date": "2026-12-05", "label": "Sat 12/5", "meal1": "Overnight oats (batch B, 1 of 3)", "dinner": "Wife's meal (chili?)", "snack": "Protein shake", "move": "Walk 30 min", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-06", "label": "Sun 12/6", "meal1": "Overnight oats (batch B, 2 of 3)", "dinner": "Wife's meal", "snack": "Yogurt protein bowl", "move": "Rest or easy walk", "prep": "", "fast": false, "strength": false, "eatout": false, "date_night": false}, {"date": "2026-12-07", "label": "Mon 12/7", "meal1": "Overnight oats (batch B, 3 of 3)", "dinner": "Wife's meal", "snack": "Protein shake", "move": "Walk 30-40 min + <strong>strength<\/strong> (2 rounds, week 2)", "prep": "Last food by 7 PM (fast tomorrow)", "fast": false, "strength": true, "eatout": false, "date_night": false}, {"date": "2026-12-08", "label": "Tue 12/8", "meal1": "<strong>FAST<\/strong> - water + black coffee", "dinner": "Wife's meal - breaks the fast", "snack": "Protein shake if hungry", "move": "Walk only", "prep": "Grocery list for Wed + ask her dinners. Pick next week's batch B.", "fast": true, "strength": false, "eatout": false, "date_night": false}], "session": "<h2>The session (~20-25 min)<\/h2>\n<h3>Warm-up - 4 min, every time<\/h3>\n<ul>\n<li>March in place - 1 min<\/li>\n<li>Cat-cow - 8 slow reps (loosens the back)<\/li>\n<li>Glute bridge - 10<\/li>\n<li>Band pull-aparts - 15<\/li>\n<li>Band external rotations - 15 each arm (<strong>shoulder care, most important thing for a pitcher<\/strong>)<\/li>\n<\/ul>\n<h3>Circuit (1 round in week 1, then 2-3)<\/h3>\n<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>#<\/th>\n<th>Exercise<\/th>\n<th>Reps<\/th>\n<th>Notes<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>1<\/td>\n<td>Goblet squat to a chair<\/td>\n<td>10<\/td>\n<td>Chair limits depth, easy on knees and back<\/td>\n<\/tr>\n<tr>\n<td>2<\/td>\n<td>Glute bridge (dumbbell on hips from week 2)<\/td>\n<td>12<\/td>\n<td>Stands in for the deadlift while the back heals<\/td>\n<\/tr>\n<tr>\n<td>3<\/td>\n<td>Dumbbell floor press<\/td>\n<td>10<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td>4<\/td>\n<td>One-arm row, hand on a chair<\/td>\n<td>10 each<\/td>\n<td>Flat back<\/td>\n<\/tr>\n<tr>\n<td>5<\/td>\n<td>Bird-dog, 3-sec hold<\/td>\n<td>6 each side<\/td>\n<td>Back stability<\/td>\n<\/tr>\n<tr>\n<td>6<\/td>\n<td>Dead bug<\/td>\n<td>8 each side<\/td>\n<td>Lower back pressed into the floor<\/td>\n<\/tr>\n<tr>\n<td>7<\/td>\n<td>Side plank (knees down to start)<\/td>\n<td>20 sec each<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table><\/div>\n<h3>Cooldown - 2 min<\/h3>\n<ul>\n<li>Knees to chest, figure-4 glute stretch, doorway chest stretch.<\/li>\n<\/ul>", "recipes": [{"id": "chicken-bean-bowl", "cat": "lunch", "title": "Chicken + Black Bean Bowl", "macros": "~480 cal \u00b7 45g protein \u00b7 11g fiber \u00b7 2g sat fat", "match": "chicken \\+ black bean bowl|chicken bean bowl"}, {"id": "chicken-bean-wrap", "cat": "lunch", "title": "Chicken + Black Bean Wrap", "macros": "~500 cal \u00b7 48g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "wrap"}, {"id": "chicken-hummus-plate", "cat": "lunch", "title": "Chicken + Hummus Plate", "macros": "~450 cal \u00b7 42g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "hummus"}, {"id": "overnight-oats", "cat": "lunch", "title": "Overnight Oats", "macros": "~450 cal \u00b7 42g protein \u00b7 11g fiber \u00b7 1g sat fat", "match": "overnight oats|\\boats\\b"}, {"id": "tuna-bean-bowl", "cat": "lunch", "title": "Tuna + Bean Bowl", "macros": "~600 cal \u00b7 75g protein \u00b7 18-20g fiber \u00b7 1g sat fat", "match": "tuna"}, {"id": "yogurt-protein-bowl", "cat": "lunch", "title": "Yogurt Protein Bowl", "macros": "Lunch: ~530 cal \u00b7 60g protein \u00b7 10g fiber \u00b7 1g sat fat / Snack: ~250 cal \u00b7 35g protein", "match": "yogurt"}, {"id": "apple-almond-butter", "cat": "snack", "title": "Apple + Almond Butter", "macros": "~200 cal \u00b7 4g protein \u00b7 6g fiber \u00b7 1g sat fat", "match": "apple"}, {"id": "protein-shake", "cat": "snack", "title": "Protein Shake", "macros": "~280 cal \u00b7 27g protein \u00b7 9g fiber \u00b7 0.5g sat fat", "match": "shake"}, {"id": "air-fryer-chicken", "cat": "dinner", "title": "Air Fryer Chicken, Rice + Broccoli", "macros": "~560 cal \u00b7 58g protein \u00b7 9g fiber \u00b7 1.5g sat fat", "match": "air fryer"}, {"id": "chicken-burrito-bowl", "cat": "dinner", "title": "Chicken Burrito Bowl", "macros": "~550 cal \u00b7 50g protein \u00b7 12g fiber \u00b7 2g sat fat", "match": "burrito bowl"}, {"id": "egg-white-scramble", "cat": "dinner", "title": "Egg White Scramble", "macros": "~350 cal \u00b7 38g protein \u00b7 15g fiber \u00b7 2g sat fat", "match": "scramble"}, {"id": "turkey-taco-wraps", "cat": "dinner", "title": "Turkey Taco Wraps", "macros": "~450 cal \u00b7 58g protein \u00b7 14g fiber \u00b7 2.5g sat fat", "match": "turkey taco"}], "built": "Mon Nov 30, 11:02 AM"};
 const $ = s => document.querySelector(s);
 const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const strip = s => s.replace(/<[^>]+>/g, '');
@@ -1478,9 +1554,9 @@ document.addEventListener('click', e => {
 const todayKey = iso(new Date());
 document.querySelectorAll('.day').forEach(el => el.classList.toggle('today', el.dataset.date === todayKey));
 wire($('#p-groceries'));
-const clr = $('#clear-g');
-if (clr) clr.onclick = () => document.querySelectorAll('#p-groceries input').forEach(cb => {
-  cb.checked = false; localStorage.setItem('hp:' + cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); });
+document.querySelectorAll('.grocery .clear').forEach(btn => btn.onclick = () =>
+  btn.closest('.grocery').querySelectorAll('input').forEach(cb => {
+    cb.checked = false; localStorage.setItem('hp:' + cb.dataset.key, '0'); cb.closest('li').classList.remove('done'); }));
 route();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && /^#?(today)?$/.test(location.hash)) route(); });
 </script>
