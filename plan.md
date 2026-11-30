@@ -27,7 +27,7 @@ this repo**. They live in `Health Tracker.xlsx` in the Personal/Health folder on
   "0 calories" can mean up to 4 cal per serving, and many are 10-30 cal per tablespoon
   with palm or coconut oil (sat fat). **Black coffee on fast days.**
 
-## Weekly fast (~22-24 hrs) - usually Tuesday
+## Weekly fast (~22-24 hrs) - usually Tuesday (first one Tue 12/8)
 - Last food by 7 PM, skip the next day's Meal 1, break the fast at dinner (~4:30-5).
 - Tuesday is the default. Move it if needed, to a day the wife is cooking.
 - Not the day after a hard workout, and not on a game day (in season).
@@ -74,7 +74,7 @@ Numbers are estimates from typical values; a checked label wins.
 
 | Meal 1 | Cal | Protein | Fiber | Sat fat |
 |---|--:|--:|--:|--:|
-| Tuna + bean bowl | ~600 | 75g | 18-20g | 1g |
+| Tuna + black bean bowl | ~600 | 75g | 18-20g | 1g |
 | Chicken + black bean wrap | ~500 | 48g | 14g | 2.5g |
 | Chicken + black bean bowl | ~480 | 45g | 11g | 2g |
 | Overnight oats | ~450 | 42g | 11g | 1g |

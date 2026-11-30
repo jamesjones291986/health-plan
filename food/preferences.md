@@ -4,7 +4,7 @@
 - Chicken breast / tenderloins (skinless)
 - Turkey breast (ground turkey 99% lean)
 - Salmon (2-3x per week — omega-3 powerhouse)
-- Tuna (canned in water)
+- Tuna (canned in water) - not with cannellini beans (tried 11/30, didn't like it)
 - Cod / tilapia / white fish
 - Eggs (mostly whites, limit yolks to 3-4/week)
   - **Go-to for wraps:** 1 whole egg + 2 egg whites (saves 3.4g sat fat vs 3 whole, same protein)

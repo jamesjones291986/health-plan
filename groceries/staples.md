@@ -42,7 +42,6 @@ list or to check the pantry.
 
 ## Canned / jarred
 - [ ] Black beans
-- [ ] Cannellini (white) beans
 - [ ] Rotel
 - [ ] Salsa
 - [ ] Hummus
