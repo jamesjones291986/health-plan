@@ -104,8 +104,12 @@ back-friendly until the back is pain-free for a week).
 ## Tracking
 - **Weigh-in:** weekly, **Thursday** morning after the bathroom, before coffee or food.
   Log it in the Weigh-ins tab of `Health Tracker.xlsx` (Excel app on the phone works).
-- **Logging food:** Cronometer on the phone (tracks fiber and sat fat). Share the daily
-  totals, and they go in the Food Log tab. The week file gets adjusted from there.
+- **Logging food:** on the Today page. Check a meal to log what was planned, or tap
+  "Ate something else" / "Log it" to pick another recipe or common meal, or type in the
+  numbers. "+ Add food or drink" covers extras. The day total and the Wed-Tue week table
+  show how the targets are going. The log is saved on the phone only; once a week, tap
+  "Copy week for the tracker" and paste it to Kiro for the Food Log tab.
+  Wife's regular dinners and eating-out estimates live in `food/common-meals.md`.
 - **Phone page:** the plan, this week, workouts, recipes, and groceries, built from this repo.
 - **Phone alarms:** 11:45 "Meal 1", 6:30 "Window closes at 7".
 - **Thursday:** eating-out night. Meal 1 stays clean so dinner has room.

@@ -1,7 +1,7 @@
 # Yogurt Protein Bowl
 <!-- match: yogurt | also: snack -->
 
-**Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein**  
+**Lunch: ~530 cal · 60g protein · 10g fiber · 1g sat fat / Snack: ~250 cal · 35g protein · 3g fiber · 0g sat fat**  
 1 serving · 1 min · no cooking
 
 ## Ingredients - lunch size

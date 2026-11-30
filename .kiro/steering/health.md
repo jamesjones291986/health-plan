@@ -38,6 +38,10 @@ details in it. Those go in `Health Tracker.xlsx` (OneDrive `Personal/Health/`), 
 - Wife cooks many dinners; plan Meal 1 and the snack clean so dinner has room.
 
 ## Nutrition numbers
+- `food/common-meals.md`: wife's regular dinners, eating out, drinks (Match regex | Cal |
+  Protein | Fiber | Sat fat). They feed the Today page's food picker. Add her dinners there
+  as James describes them.
+- Pasted "Copy week" text from the page: log each line with `tools/log.py food`.
 Estimates are from typical values. When James gives a label number, use it and update the file.
 
 ## After any change
