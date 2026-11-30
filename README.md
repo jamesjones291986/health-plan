@@ -8,7 +8,7 @@ Daily eating, workout, and grocery plan, published as a phone page with GitHub P
 - `groceries/` - grocery lists, named by shopping day
 - `workouts/` - the workout program and baseball warm-up
 - `recipes/`, `food/` - recipes, food preferences, restaurant picks
-- `build.py` - builds the phone page into `docs/`
+- `build.py` - builds the phone page (`index.html`)
 - `tools/log.py` - adds weigh-ins, BP, food totals, and notes to the private tracker
 
 Personal numbers (weight, BP, labs, daily food totals) are kept out of this repo, in
@@ -20,7 +20,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # first tim
 .venv/bin/python build.py
 git add -A && git commit -m "..." && git push
 ```
-GitHub Pages serves `docs/` from `main`.
+GitHub Pages serves the repo root from `main`.
 
 On the page, `#2026-12-02` opens a given day and `#tab=groceries` opens a tab.
 Checkboxes are saved in the phone's browser only.

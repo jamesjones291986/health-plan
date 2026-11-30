@@ -1,9 +1,9 @@
-"""Build the phone page (docs/index.html) from the markdown in this repo.
+"""Build the phone page (index.html) from the markdown in this repo.
 
     .venv/bin/python build.py
 
 Run it after changing any plan, week, workout, recipe, or grocery file, then commit
-docs/ with the rest. GitHub Pages serves docs/ from the main branch.
+index.html with the rest. GitHub Pages serves the repo root from main.
 """
 import html
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT   # GitHub Pages serves the repo root
 MD_EXT = ['tables', 'sane_lists']
 
 
@@ -132,13 +132,12 @@ def build():
 
     page = TEMPLATE.replace('{{NAV}}', nav).replace('{{PANES}}', panes) \
                    .replace('{{DATA}}', json.dumps(data).replace('</', '<\\/'))
-    DOCS.mkdir(exist_ok=True)
     (DOCS / 'index.html').write_text(page)
     (DOCS / '.nojekyll').write_text('')
     (DOCS / 'manifest.webmanifest').write_text(json.dumps({
         'name': 'Health Plan', 'short_name': 'Health', 'start_url': './', 'display': 'standalone',
         'background_color': '#0f172a', 'theme_color': '#0f172a'}))
-    print(f'built docs/index.html: {len(all_days)} days from {", ".join(w.name for w in weeks)}')
+    print(f'built index.html: {len(all_days)} days from {", ".join(w.name for w in weeks)}')
 
 
 TEMPLATE = r'''<!doctype html>

@@ -28,4 +28,4 @@ details in it. Those go in `Health Tracker.xlsx` (OneDrive `Personal/Health/`), 
 Estimates are from typical values. When James gives a label number, use it and update the file.
 
 ## After any change
-Run `.venv/bin/python build.py`, then commit `docs/` with the markdown changes and push.
+Run `.venv/bin/python build.py`, then commit `index.html` with the markdown changes and push.
