@@ -86,6 +86,7 @@ def week_days(path):
             'date': f'{year}-{int(m[1]):02d}-{int(m[2]):02d}',
             'label': re.sub(r'\*', '', r[0]),
             'meal1': inline(get(1)), 'dinner': inline(get(2)), 'snack': inline(get(3)), 'move': inline(get(4)),
+            'prep': inline(get(5)),
             'fast': 'fast' in get(1).lower(),
             'strength': 'strength' in get(4).lower(),
             'eatout': 'eating out' in get(2).lower(),
@@ -159,7 +160,8 @@ def build():
         week_html += f'<h1>{html.escape(title)}</h1>' + ''.join(
             f'<a class="day" data-date="{d["date"]}" href="#today/{d["date"]}"><h3>{html.escape(d["label"])}</h3>'
             f'<p><b>Meal 1:</b> {d["meal1"]}</p><p><b>Dinner:</b> {d["dinner"]}</p>'
-            f'<p><b>Snack:</b> {d["snack"]}</p><p><b>Move:</b> {d["move"]}</p></a>' for d in days) + md(rest)
+            f'<p><b>Snack:</b> {d["snack"]}</p><p><b>Move:</b> {d["move"]}</p>'
+            + (f'<p><b>Prep:</b> {d["prep"]}</p>' if d['prep'] else '') + '</a>' for d in days) + md(rest)
     groceries = latest('groceries')
     recipes = load_recipes()
 
@@ -279,9 +281,12 @@ function itemsFor(day, dow){
   it.push(['12:00', day.fast ? '<b>Fast</b> - water + black coffee until dinner'
                              : '<b>Meal 1:</b> ' + day.meal1 + recipeLinks(day.meal1, 'lunch')]);
   it.push(['3:30-5', '<b>Dinner:</b> ' + day.dinner + (findRecipe(day.dinner) ? recipeLinks(day.dinner, 'dinner') : '')]);
-  it.push(['By 7:00', '<b>Snack:</b> ' + day.snack + '. Window closes at 7.' + recipeLinks(day.snack, 'snack')]);
+  const skip = /^\s*skip/i.test(strip(day.snack));
+  it.push(['By 7:00', skip ? 'No snack today. Window closes at 7.'
+                           : '<b>Snack:</b> ' + day.snack + '. Window closes at 7.' + recipeLinks(day.snack, 'snack')]);
+  if (day.prep) { const r = findRecipe(day.prep);
+    it.push(['Prep', '<b>Prep:</b> ' + day.prep + (r ? `<br><a class="go" href="#recipes/${r.cat}/${r.id}">Recipe &rsaquo;</a>` : '')]); }
   it.push(['Night', 'Log today in Cronometer. Metamucil before bed.']);
-  if (dow === 2) it.push(['Night', 'Grocery list for tomorrow + ask what she is cooking']);
   return it;
 }
 

@@ -1,5 +1,5 @@
 # Turkey Taco Wraps
-<!-- match: turkey taco -->
+<!-- match: turkey taco | also: lunch -->
 
 **~450 cal · 58g protein · 14g fiber · 2.5g sat fat**  
 3 servings · 15 min
@@ -19,3 +19,5 @@
 ## Notes
 - Add frozen peppers and onions to the meat for bulk.
 - Leftovers cover 2 more meals.
+- Also a 3-day lunch batch (Sat-Mon): cook it Saturday, 3 containers of meat; wrap or
+  bowl it each day.

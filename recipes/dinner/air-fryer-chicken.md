@@ -1,5 +1,5 @@
 # Air Fryer Chicken, Rice + Broccoli
-<!-- match: air fryer -->
+<!-- match: air fryer | also: lunch -->
 
 **~560 cal · 58g protein · 9g fiber · 1.5g sat fat**  
 2 servings · 20 min
@@ -16,3 +16,7 @@
 2. Toss broccoli with the oil and seasoning; air fry the last 5-6 min, or steam.
 3. Microwave or cook the rice.
 4. Chicken is done at 165°F inside.
+
+## Notes
+- Also a 3-day lunch batch (Sat-Mon): cook 1.5 lb Saturday and split chicken, rice, and
+  broccoli into 3 containers.

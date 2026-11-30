@@ -11,6 +11,10 @@
 - Salsa, hot sauce
 - Optional: bell pepper, cut up
 
+## Batch
+- One rotisserie chicken = 3 lunches (Wed-Fri). Shred it on grocery day into 3
+  containers, about 4 oz breast meat each. Mix and match wrap / bowl / hummus plate.
+
 ## Steps
 1. Microwave the rice per the package.
 2. Add chicken and beans; microwave 1 min.

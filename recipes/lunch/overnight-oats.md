@@ -13,6 +13,11 @@
 - 1/2 cup berries (frozen can go in overnight)
 - Dash of cinnamon
 
+## Batch of 3 jars (Sat-Mon)
+- 1 1/2 cups oats, 3 scoops protein powder, 1 1/2 cups nonfat Greek yogurt
+- 1 1/2 cups almond milk or water, 3 tbsp chia, 1 1/2 cups berries, cinnamon
+- Split into 3 jars. They keep 4 days in the fridge.
+
 ## Steps
 1. Mix everything except fresh fruit in a jar.
 2. Refrigerate overnight.
@@ -21,4 +26,3 @@
 ## Swaps
 - No chia: -60 cal, -5g fiber.
 - 1 tbsp peanut butter: +95 cal, +1.5g sat fat.
-- Make 2-3 jars at once.

@@ -50,6 +50,24 @@ Fast day: water + black coffee until dinner, then a normal dinner.
 - **Snack (~250 cal, 25g+ protein)** - protein shake default.
 If Meal 1 and the snack are from the lists, protein and fiber are mostly covered before dinner.
 
+## How a week runs (Wednesday to Tuesday)
+Groceries come Wednesday morning, so each week runs Wed -> Tue. Lunches come in **two
+batches**: make once, eat three days. One-off meals (tuna bowl, yogurt bowl) fill gaps.
+
+| Days | Lunch batch | Prep |
+|---|---|---|
+| **Wed, Thu, Fri** | **Batch A** - one rotisserie chicken = 3 lunches (wrap, bowl, or hummus plate) | Wed: shred it into 3 containers |
+| **Sat, Sun, Mon** | **Batch B** - 3 lunches made at once | Fri night or Sat |
+| **Tue** | Fast - no lunch | Tue night: grocery list |
+
+Batch B rotates week to week so it doesn't get old:
+- **Overnight oats** - 3 jars Friday night (no cooking).
+- **Turkey taco meat** - cook 1.5 lb Saturday; 3 lunches as wraps or bowls.
+- **Air fryer chicken + rice** - cook 1.5 lb tenderloins Saturday; 3 lunch containers.
+
+Snacks are one-offs from things that keep: protein shake (frozen berries), yogurt bowl
+(one tub lasts the week), apple + almond butter.
+
 ### Meal 1 rotation (no cooking at noon)
 Full recipes: `recipes/lunch/`, `recipes/snack/`, `recipes/dinner/` (Recipes tab on the page).
 Numbers are estimates from typical values; a checked label wins.
@@ -90,5 +108,6 @@ back-friendly until the back is pain-free for a week).
 - **Phone page:** the plan, this week, workouts, recipes, and groceries, built from this repo.
 - **Phone alarms:** 11:45 "Meal 1", 6:30 "Window closes at 7".
 - **Thursday:** eating-out night. Meal 1 stays clean so dinner has room.
-- **Groceries:** Wednesday morning. Build the list Tuesday night and ask the wife's meals for the coming days.
+- **Groceries:** Wednesday morning. Build the list Tuesday night for that week's two lunch
+  batches and ask the wife's meals for the coming days.
 - **Date night:** usually Friday, sometimes Saturday. Meal 1 stays clean that day.
