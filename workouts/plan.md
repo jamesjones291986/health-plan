@@ -1,91 +1,93 @@
-# Workout Plan - Off-Season Restart (from 2026-11-30)
+# Workout Plan - Restart (from Mon 2026-12-28)
 
-Home, ~10 AM during meetings (low noise). Dumbbells 5-25 lb + resistance band.
-Pitcher / CF, plus tennis when available. Trouble spots: **back, knees, throwing shoulder,
-hamstrings**. Currently coming back from 5 weeks off, back tightness, and a foot cut.
+Home, dumbbells 5-25 lb (5 lb steps) + resistance band. Coming back from about 2 months
+off (foot, leg, wisdom teeth). Already walking ~40 min a day. Pitcher / CF, tennis when
+it's warm. Goal: build back slowly and stay healthy for April baseball.
 
-**Priorities:** 1) stay healthy, 2) get strong, lean, and mobile, 3) build toward
-pitching velocity for April.
+Old plan (11/30): `workouts/archive/2026-11-30-plan.md`.
+
+## The week
+| Day | Plan | Time |
+|-----|------|------|
+| **Mon** | **Strength A** (full body) + walk | ~30 min + walk |
+| **Tue** | Walk + **Light day** (core, band, mobility). Fast day: keep it easy | ~15 min + walk |
+| **Wed** | **Strength A** (full body) + walk | ~30 min + walk |
+| **Thu** | Walk + **Light day** (weigh-in morning) | ~15 min + walk |
+| **Fri** | **Strength A** (full body) + walk | ~30 min + walk |
+| **Sat** | Rest. Tennis if it's warm | |
+| **Sun** | Rest. Tennis if it's warm | |
+
+Easy walks on weekends are fine too. If you play tennis, warm up first (baseball warm-up
+below works) and skip Monday's squats if your legs are still sore.
 
 ## Rules
-1. **Warm up every session** (4 min below). No exceptions with the back and shoulder.
-2. **Start lighter than you think.** Leave 2-3 reps in the tank for the first 2 weeks.
-3. **Pain check:** mild discomfort (3/10 or less) that's back to normal by the next morning is OK.
-   Sharp pain, pain that builds during the set, or worse the next morning means back off
-   or swap the exercise.
-4. **Back pain down a leg, numbness, or weakness** - stop and see a doctor.
-5. **Sports are the wildcard.** Tennis day = warm-up only, no strength session.
-6. **Fast day (Tuesday) = walk only.**
+1. **Leave 2-3 reps in the tank** on every set. Rest 60-90 sec between sets.
+2. **Pain check:** mild discomfort (3/10 or less) that's gone by the next morning is OK.
+   Sharp pain, pain that builds during a set, or the foot/leg worse the next morning means
+   back off or skip that exercise.
+3. **Foot:** no calf raises, jumping, or running for now.
+4. **Go up 5 lb** on an exercise when both sets felt easy at the top of the rep range.
+5. **Missed a day?** Don't double up. Just do the next day. If a week gets broken up,
+   repeat it.
 
-## Weekly layout
-| Day | Plan |
-|-----|------|
-| Mon | **Strength** + walk |
-| Tue | Walk only (fast day) |
-| Wed | **Strength** + walk |
-| Thu | Walk + mobility (weigh-in morning) |
-| Fri | **Strength** + walk (date night later) |
-| Sat | Walk, or tennis |
-| Sun | Rest or easy walk |
+## 4-week ramp
+| Week | Walk | Strength A sets | Push-ups | Plank / dead bug |
+|------|------|-----------------|----------|------------------|
+| **1 (12/28)** | 40 min | 2 | 2 x 6 | 20 sec |
+| **2 (1/4)** | 45 min | 2 | 2 x 6 | 20 sec |
+| **3 (1/11)** | 50 min | 3 | 3 x 6-7 | 30 sec |
+| **4 (1/18)** | 55-60 min | 3 | 3 x 8 | 30 sec |
 
-## Ramp-up
-| Week | Walk (daily) | Strength |
-|------|--------------|----------|
-| **1 (11/30)** | 20-30 min, easy pace | 2 light sessions (Wed, Fri): warm-up + **1 round**, bodyweight or 10s |
-| **2 (12/7)** | 30-40 min | 3 sessions, **2 rounds**, 10s-15s |
-| **3 (12/14)** | 40-50 min | 3 sessions, 2 rounds, add weight where all reps felt easy |
-| **4+** | 45-60 min | 3 sessions, 2-3 rounds. Add the back exercises below once cleared. |
+Walk: add laps only if the foot and leg feel fine the next morning.
+After week 4: push-ups +1 rep per set each week up to 3 x 12, then slow 3-sec lowering or
+feet raised on a step. Then switch to a 4-day upper/lower split (Mon/Tue/Thu/Fri).
 
-Holidays: if a week gets broken up, repeat it rather than jumping ahead.
+## The session
+**Strength A - Mon / Wed / Fri (~30 min)**
 
-Foot: walk only if the cut is closed or covered and not sore. Good socks, check it after
-each walk. If it's sore, cut the walk short. Urea cream on the heels at night.
+**Warm-up (3-4 min):** march in place 1 min, cat-cow x 8, glute bridge x 10,
+band pull-aparts x 15, band external rotations x 15 each arm (shoulder care).
 
-## The session (~20-25 min)
+| # | Exercise | Start | Wk 1-2 | Wk 3-4 |
+|---|----------|-------|--------|--------|
+| 1 | Goblet squat (to a chair if knees/leg complain) | 15 lb | 2 x 10 | 3 x 10 |
+| 2 | Dumbbell Romanian deadlift (flat back, hinge at hips) | 10 lb each | 2 x 10 | 3 x 10 |
+| 3 | Push-ups (real) | bodyweight | 2 x 6 | 3 x 6-7, then 3 x 8 |
+| 4 | One-arm row, hand on a chair | 15 lb | 2 x 10 each | 3 x 10 each |
+| 5 | Seated dumbbell shoulder press | 5-10 lb each | 2 x 10 | 3 x 10 |
+| 6 | Band pull-aparts | band | 2 x 15 | 3 x 15 |
+| 7 | Glute bridge | bodyweight | 2 x 12 | 3 x 12, 15 lb on hips |
+| 8 | Dead bug or plank | | 20 sec | 30 sec |
 
-### Warm-up - 4 min, every time
-- March in place - 1 min
-- Cat-cow - 8 slow reps (loosens the back)
-- Glute bridge - 10
-- Band pull-aparts - 15
-- Band external rotations - 15 each arm (**shoulder care, most important thing for a pitcher**)
+**Cooldown (3 min):** knees to chest, figure-4 glute stretch, gentle hamstring stretch,
+doorway chest stretch.
 
-### Circuit (1 round in week 1, then 2-3)
-| # | Exercise | Reps | Notes |
-|---|----------|------|-------|
-| 1 | Goblet squat to a chair | 10 | Chair limits depth, easy on knees and back |
-| 2 | Glute bridge (dumbbell on hips from week 2) | 12 | Stands in for the deadlift while the back heals |
-| 3 | Dumbbell floor press | 10 | |
-| 4 | One-arm row, hand on a chair | 10 each | Flat back |
-| 5 | Bird-dog, 3-sec hold | 6 each side | Back stability |
-| 6 | Dead bug | 8 each side | Lower back pressed into the floor |
-| 7 | Side plank (knees down to start) | 20 sec each | |
+## Light day - Tue / Thu (~15 min, after or with the walk)
+Easy effort. This is for the back, shoulder, and hips, not to get tired.
 
-### Cooldown - 2 min
-- Knees to chest, figure-4 glute stretch, doorway chest stretch.
+| # | Exercise | Amount |
+|---|----------|--------|
+| 1 | Cat-cow | 8 slow reps |
+| 2 | Bird-dog, 3-sec hold | 6 each side |
+| 3 | Dead bug | 8 each side |
+| 4 | Side plank (knees down to start) | 20 sec each (30 sec from week 3) |
+| 5 | Band pull-aparts | 2 x 15 |
+| 6 | Band external rotations | 2 x 15 each arm |
+| 7 | Band face pulls or band rows | 2 x 15 |
+| 8 | 90/90 hip switches | 8 each side |
+| 9 | Child's pose, figure-4 stretch, sleeper stretch | 30 sec each |
 
-## When the back is clear (a full week with no pain)
-Add one at a time, a week apart:
-1. **Dumbbell Romanian deadlift**, light (10s) - 10 reps. Hinge at the hips, flat back.
-2. **Band woodchopper** - 10 each side. Rotation for the swing and delivery.
-3. **Reverse lunge** - 8 each leg (replaces one goblet squat set).
-Hamstrings: no explosive hamstring work. Band hamstring curls are fine once the RDL feels good.
+Tuesday is the fast day: if you feel low on energy, just walk and do the stretches.
 
-## Mobility day (Thursday, ~10 min)
-- Cat-cow, child's pose, 90/90 hip switches, figure-4 stretch, hamstring stretch (gentle),
-  sleeper stretch, band external rotations.
+## Food (support the workouts)
+Protein at every meal. Good options: chicken, lean ground beef or turkey, eggs, Greek
+yogurt, cottage cheese. Carbs around workouts: rice, potatoes, oats, fruit. Frozen
+vegetables make it easy. Targets are in `plan.md`.
 
 ## Season calendar
-- **Dec-Feb:** build strength and the walking base (this plan).
-- **Jan:** add arm care and an easy throwing ramp (PlyoCare balls, J-bands).
-- **Mar:** shift to sharpening: lighter strength, more throwing and speed work.
+- **Jan-Feb:** this plan, then the 4-day split. Add arm care and an easy throwing ramp in Feb.
+- **Mar:** lighter strength, more throwing and speed work.
 - **Apr-Oct (in season):** maintenance + arm care. No heavy shoulder/arm work the day before pitching.
 
-## Later (once walking 45+ min comfortably)
-- One interval walk a week: 4 x 4 min brisk/uphill, 3 min easy between.
-
-## Gear to consider (later)
-- PlyoCare balls, J-bands or a shoulder tube, a medicine ball for rotational throws.
-
-*General fitness guidance, not medical advice. Recurring back pain or any throwing-arm
-pain is worth seeing a PT or doctor.*
+*General fitness guidance, not medical advice. If the foot or leg pain comes back or gets
+worse, see a doctor or PT.*
