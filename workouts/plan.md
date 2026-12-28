@@ -43,39 +43,61 @@ After week 4: push-ups +1 rep per set each week up to 3 x 12, then slow 3-sec lo
 feet raised on a step. Then switch to a 4-day upper/lower split (Mon/Tue/Thu/Fri).
 
 ## The session
-**Strength A - Mon / Wed / Fri (~30 min)**
+**Strength A - Mon / Wed / Fri (~30 min).** Tap an exercise name for a short how-to video.
 
-**Warm-up (3-4 min):** march in place 1 min, cat-cow x 8, glute bridge x 10,
-band pull-aparts x 15, band external rotations x 15 each arm (shoulder care).
+**Warm-up (3-4 min)**
+
+| # | Exercise | Amount |
+|---|----------|--------|
+| 1 | [March in place](https://www.youtube.com/watch?v=ouVVhNccAHQ) | 1 min |
+| 2 | [Cat-cow](https://www.youtube.com/watch?v=1Y0YjXS9sKI) | 8 slow reps |
+| 3 | [Glute bridge](https://www.youtube.com/watch?v=PhTDzR0TpZs) | 10 |
+| 4 | [Band pull-aparts](https://www.youtube.com/watch?v=bYsgk9SrJ48) | 15 |
+| 5 | [Band external rotations](https://www.youtube.com/watch?v=4fM554Org3o) (shoulder care) | 15 each arm |
+
+**Workout**
 
 | # | Exercise | Start | Wk 1-2 | Wk 3-4 |
 |---|----------|-------|--------|--------|
-| 1 | Goblet squat (to a chair if knees/leg complain) | 15 lb | 2 x 10 | 3 x 10 |
-| 2 | Dumbbell Romanian deadlift (flat back, hinge at hips) | 10 lb each | 2 x 10 | 3 x 10 |
-| 3 | Push-ups (real) | bodyweight | 2 x 6 | 3 x 6-7, then 3 x 8 |
-| 4 | One-arm row, hand on a chair | 15 lb | 2 x 10 each | 3 x 10 each |
-| 5 | Seated dumbbell shoulder press | 5-10 lb each | 2 x 10 | 3 x 10 |
-| 6 | Band pull-aparts | band | 2 x 15 | 3 x 15 |
-| 7 | Glute bridge | bodyweight | 2 x 12 | 3 x 12, 15 lb on hips |
-| 8 | Dead bug or plank | | 20 sec | 30 sec |
+| 1 | [Goblet squat](https://www.youtube.com/watch?v=gCESNsDsbqk) ([to a chair](https://www.youtube.com/watch?v=mIJub2k6YNg) if knees/leg complain) | 15 lb | 2 x 10 | 3 x 10 |
+| 2 | [Dumbbell Romanian deadlift](https://www.youtube.com/watch?v=hQgFixeXdZo) (flat back, hinge at hips) | 10 lb each | 2 x 10 | 3 x 10 |
+| 3 | [Push-ups](https://www.youtube.com/watch?v=IODxDxX7oi4) (real) | bodyweight | 2 x 6 | 3 x 6-7, then 3 x 8 |
+| 4 | [One-arm row](https://www.youtube.com/watch?v=roCP6wCXPqo), hand on a chair | 15 lb | 2 x 10 each | 3 x 10 each |
+| 5 | [Seated dumbbell shoulder press](https://www.youtube.com/watch?v=rO_iEImwHyo) | 5-10 lb each | 2 x 10 | 3 x 10 |
+| 6 | [Band pull-aparts](https://www.youtube.com/watch?v=bYsgk9SrJ48) | band | 2 x 15 | 3 x 15 |
+| 7 | [Glute bridge](https://www.youtube.com/watch?v=PhTDzR0TpZs) ([with dumbbell](https://www.youtube.com/watch?v=E6VLOEz7tWE) from wk 3) | bodyweight | 2 x 12 | 3 x 12, 15 lb on hips |
+| 8 | [Dead bug](https://www.youtube.com/watch?v=GbSC02oU3To) or [plank](https://www.youtube.com/watch?v=6LqqeBtFn9M) | | 20 sec | 30 sec |
 
-**Cooldown (3 min):** knees to chest, figure-4 glute stretch, gentle hamstring stretch,
-doorway chest stretch.
+**Cooldown (3 min)**
+
+| # | Stretch | Hold |
+|---|---------|------|
+| 1 | [Knee to chest](https://www.youtube.com/watch?v=1UVIT5G1R2k) | 30 sec each side |
+| 2 | [Figure-4 glute stretch](https://www.youtube.com/watch?v=2VE_NLcNMvQ) | 30 sec each side |
+| 3 | [Hamstring stretch](https://www.youtube.com/watch?v=Il1L75v6gq0) (lying, band around the foot, gentle) | 30 sec each side |
+| 4 | [Doorway chest stretch](https://www.youtube.com/watch?v=B9uY01NoqBg) | 30 sec |
 
 ## Light day - Tue / Thu (~15 min, after or with the walk)
 Easy effort. This is for the back, shoulder, and hips, not to get tired.
 
 | # | Exercise | Amount |
 |---|----------|--------|
-| 1 | Cat-cow | 8 slow reps |
-| 2 | Bird-dog, 3-sec hold | 6 each side |
-| 3 | Dead bug | 8 each side |
-| 4 | Side plank (knees down to start) | 20 sec each (30 sec from week 3) |
-| 5 | Band pull-aparts | 2 x 15 |
-| 6 | Band external rotations | 2 x 15 each arm |
-| 7 | Band face pulls or band rows | 2 x 15 |
-| 8 | 90/90 hip switches | 8 each side |
-| 9 | Child's pose, figure-4 stretch, sleeper stretch | 30 sec each |
+| 1 | [Cat-cow](https://www.youtube.com/watch?v=1Y0YjXS9sKI) | 8 slow reps |
+| 2 | [Bird-dog](https://www.youtube.com/watch?v=xEDnlOxeJH4), 3-sec hold | 6 each side |
+| 3 | [Dead bug](https://www.youtube.com/watch?v=GbSC02oU3To) | 8 each side |
+| 4 | [Side plank, knees down](https://www.youtube.com/watch?v=CofbfhHCWCY) | 20 sec each (30 sec from week 3) |
+| 5 | [Band pull-aparts](https://www.youtube.com/watch?v=bYsgk9SrJ48) | 2 x 15 |
+| 6 | [Band external rotations](https://www.youtube.com/watch?v=4fM554Org3o) | 2 x 15 each arm |
+| 7 | [Band face pulls](https://www.youtube.com/watch?v=CSP7YpPv3ds) | 2 x 15 |
+| 8 | [90/90 hip switches](https://www.youtube.com/watch?v=qq_Z7sAmVrA) | 8 each side |
+
+**Stretches (finish)**
+
+| # | Stretch | Hold |
+|---|---------|------|
+| 1 | [Child's pose](https://www.youtube.com/watch?v=LZgABs0IggM) | 30 sec |
+| 2 | [Figure-4 glute stretch](https://www.youtube.com/watch?v=2VE_NLcNMvQ) | 30 sec each side |
+| 3 | [Sleeper stretch](https://www.youtube.com/watch?v=CkseX1W5Gh4) (throwing shoulder, gentle) | 30 sec each side |
 
 Tuesday is the fast day: if you feel low on energy, just walk and do the stretches.
 
